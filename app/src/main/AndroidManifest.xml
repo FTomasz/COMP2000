@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.COMP2000">
         <activity
+            android:name=".confirmBooking"
+            android:exported="false" />
+        <activity
             android:name=".confirmCancellation"
             android:exported="false" />
         <activity
@@ -25,9 +28,6 @@
             android:exported="false" />
         <activity
             android:name=".viewRequests"
-            android:exported="false" />
-        <activity
-            android:name=".confirmBooking"
             android:exported="false" />
         <activity
             android:name=".createBooking"
