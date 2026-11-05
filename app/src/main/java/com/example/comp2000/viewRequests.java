@@ -5,6 +5,7 @@ import android.os.Bundle;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class viewRequests extends AppCompatActivity {
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,6 +23,7 @@ public class viewRequests extends AppCompatActivity {
         setContentView(R.layout.activity_view_requests);
 
         String[] requests = {"Request A", "Request B", "Request C", "Request D", "Request E"};
+        TextView requestInfo = findViewById(R.id.requestInfo);
 
         ChipGroup chipGroup = findViewById(R.id.requestChipGroup);
         chipGroup.removeAllViews();
@@ -31,6 +34,16 @@ public class viewRequests extends AppCompatActivity {
             chip.setId(View.generateViewId());
             chipGroup.addView(chip);
         }
+
+        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (!checkedIds.isEmpty()) {
+                int selectedChipId = checkedIds.get(0);
+                Chip selectedChip = group.findViewById(selectedChipId);
+                String chipText = selectedChip.getText().toString();
+//              set the textview under the requests to show info about that chip
+                requestInfo.setText(chipText);
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
