@@ -10,8 +10,9 @@
 
     <TextView
         android:id="@+id/createRoomBanner"
-        android:layout_width="731dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="23dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -21,56 +22,81 @@
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/roomNameLbl"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/addRoomBTN"
-        android:layout_width="217dp"
-        android:layout_height="62dp"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="11dp"
         android:text="Add Room"
-        tools:layout_editor_absoluteX="253dp"
-        tools:layout_editor_absoluteY="247dp" />
+        app:layout_constraintBottom_toTopOf="@+id/roomAddedToast"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/capacityLbl" />
 
     <TextView
         android:id="@+id/roomNameLbl"
-        android:layout_width="101dp"
-        android:layout_height="0dp"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="143dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="42dp"
         android:text="Room Name"
-        tools:layout_editor_absoluteX="143dp"
-        tools:layout_editor_absoluteY="79dp" />
+        app:layout_constraintBottom_toTopOf="@+id/capacityLbl"
+        app:layout_constraintEnd_toStartOf="@+id/roomNameTXT"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/createRoomBanner" />
 
     <TextView
         android:id="@+id/capacityLbl"
-        android:layout_width="78dp"
-        android:layout_height="0dp"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="155dp"
+        android:layout_marginEnd="27dp"
+        android:layout_marginBottom="88dp"
         android:text="Capacity"
-        tools:layout_editor_absoluteX="155dp"
-        tools:layout_editor_absoluteY="140dp" />
+        app:layout_constraintBottom_toTopOf="@+id/addRoomBTN"
+        app:layout_constraintEnd_toStartOf="@+id/CapacityTXT"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/roomNameLbl" />
 
     <EditText
         android:id="@+id/roomNameTXT"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="261dp"
         android:ems="10"
         android:inputType="text"
-        tools:layout_editor_absoluteX="260dp"
-        tools:layout_editor_absoluteY="79dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/roomNameLbl"
+        app:layout_constraintTop_toTopOf="@+id/roomNameLbl" />
 
     <EditText
         android:id="@+id/CapacityTXT"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="261dp"
         android:ems="10"
         android:inputType="text"
-        tools:layout_editor_absoluteX="260dp"
-        tools:layout_editor_absoluteY="140dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/capacityLbl"
+        app:layout_constraintTop_toBottomOf="@+id/roomNameTXT" />
 
     <TextView
         android:id="@+id/roomAddedToast"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="26dp"
+        android:layout_marginBottom="72dp"
         android:text="Room added succesfully!"
         android:visibility="invisible"
-        tools:layout_editor_absoluteX="287dp"
-        tools:layout_editor_absoluteY="320dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/addRoomBTN"
+        app:layout_constraintTop_toBottomOf="@+id/addRoomBTN" />
 </androidx.constraintlayout.widget.ConstraintLayout>
