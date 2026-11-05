@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">COMP2000</string>
+    <string name="bookings">Bookings</string>
 </resources>

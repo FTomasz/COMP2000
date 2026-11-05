@@ -12,56 +12,54 @@
         android:id="@+id/usernameTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="4dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="58dp"
         android:text="Username"
         android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/usernameTB"
-        app:layout_constraintEnd_toEndOf="@+id/usernameTB"
-        app:layout_constraintHorizontal_bias="0.504"
-        app:layout_constraintStart_toStartOf="@+id/usernameTB" />
+        app:layout_constraintBottom_toTopOf="@+id/passwordTV"
+        app:layout_constraintEnd_toEndOf="@+id/usernameTB" />
 
     <EditText
         android:id="@+id/passwordTB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="44dp"
+        android:layout_marginBottom="16dp"
         android:ems="10"
         android:inputType="textPassword"
-        app:layout_constraintStart_toStartOf="@+id/usernameTB"
-        app:layout_constraintTop_toBottomOf="@+id/usernameTB" />
+        app:layout_constraintBottom_toTopOf="@+id/loginButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/loginButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="53dp"
+        android:layout_marginBottom="69dp"
         android:text="Login"
-        app:layout_constraintEnd_toEndOf="@+id/passwordTB"
-        app:layout_constraintHorizontal_bias="0.434"
-        app:layout_constraintStart_toStartOf="@+id/passwordTB"
-        app:layout_constraintTop_toBottomOf="@+id/passwordTB" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/passwordTB" />
 
     <EditText
         android:id="@+id/usernameTB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="144dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="8dp"
         android:ems="10"
         android:inputType="text"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="@+id/passwordTB"
+        app:layout_constraintTop_toBottomOf="@+id/usernameTV" />
 
     <TextView
         android:id="@+id/passwordTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="43dp"
         android:layout_marginBottom="4dp"
         android:text="Password"
         android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/passwordTB"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="@+id/passwordTB" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
