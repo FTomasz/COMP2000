@@ -1,6 +1,10 @@
 package com.example.comp2000;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +19,14 @@ public class createRoom extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_room);
+
+        Button addRoomBTN = findViewById(R.id.addRoomBTN);
+        TextView roomAddedToast = findViewById(R.id.roomAddedToast);
+
+        addRoomBTN.setOnClickListener(v -> {
+            roomAddedToast.setVisibility(View.VISIBLE);
+        });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
