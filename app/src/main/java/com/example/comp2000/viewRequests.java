@@ -5,6 +5,7 @@ import android.os.Bundle;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -24,6 +25,8 @@ public class viewRequests extends AppCompatActivity {
 
         String[] requests = {"Request A", "Request B", "Request C", "Request D", "Request E"};
         TextView requestInfo = findViewById(R.id.requestInfo);
+        Button approveButton = findViewById(R.id.approveButton);
+        Button declineButton = findViewById(R.id.declineButton);
 
         ChipGroup chipGroup = findViewById(R.id.requestChipGroup);
         chipGroup.removeAllViews();
@@ -42,6 +45,9 @@ public class viewRequests extends AppCompatActivity {
                 String chipText = selectedChip.getText().toString();
 //              set the textview under the requests to show info about that chip
                 requestInfo.setText(chipText);
+                approveButton.setVisibility(View.VISIBLE);
+                declineButton.setVisibility(View.VISIBLE);
+
             }
         });
 

@@ -12,7 +12,7 @@
         android:id="@+id/banner3"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="7dp"
+        android:layout_marginBottom="358dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -23,7 +23,7 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/requestChipGroup"
+        app:layout_constraintBottom_toTopOf="@+id/approveButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -69,5 +69,31 @@
         app:layout_constraintBottom_toTopOf="@+id/requestInfo"
         app:layout_constraintStart_toStartOf="@+id/requestInfo"
         app:layout_constraintTop_toBottomOf="@+id/requestChipGroup" />
+
+    <Button
+        android:id="@+id/approveButton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="9dp"
+        android:backgroundTint="#4CAF50"
+        android:text="Approve"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@+id/declineButton"
+        app:layout_constraintEnd_toEndOf="@+id/declineButton"
+        app:layout_constraintStart_toStartOf="@+id/declineButton"
+        app:layout_constraintTop_toBottomOf="@+id/banner3" />
+
+    <Button
+        android:id="@+id/declineButton"
+        android:layout_width="188dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="216dp"
+        android:backgroundTint="#AA0000"
+        android:text="Decline"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/approveButton" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
