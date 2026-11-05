@@ -29,13 +29,13 @@ public class managerHome extends AppCompatActivity {
         });
 
         viewRequestsBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(managerHome.this, viewBookings.class);
+            Intent intent = new Intent(managerHome.this, viewRequests.class);
             startActivity(intent);
             finish();
         });
 
         viewRoomsBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(managerHome.this, viewBookings.class);
+            Intent intent = new Intent(managerHome.this, viewRooms.class);
             startActivity(intent);
             finish();
         });

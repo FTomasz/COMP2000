@@ -10,8 +10,9 @@
 
     <TextView
         android:id="@+id/banner2"
-        android:layout_width="411dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="89dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -21,33 +22,44 @@
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/viewBookingsBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/viewBookingsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
+        android:layout_height="0dp"
         android:text="Bookings"
         android:textSize="24sp"
-        tools:layout_editor_absoluteX="104dp"
-        tools:layout_editor_absoluteY="145dp" />
+        app:layout_constraintBottom_toTopOf="@+id/viewRequestsBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/banner2" />
 
     <Button
         android:id="@+id/viewRequestsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
+        android:layout_height="0dp"
         android:text="Requests"
         android:textSize="24sp"
-        tools:layout_editor_absoluteX="104dp"
-        tools:layout_editor_absoluteY="205dp" />
+        app:layout_constraintBottom_toTopOf="@+id/viewRoomsBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewBookingsBTN" />
 
     <Button
         android:id="@+id/viewRoomsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="406dp"
         android:text="Rooms"
         android:textSize="24sp"
-        tools:layout_editor_absoluteX="104dp"
-        tools:layout_editor_absoluteY="265dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewRequestsBTN" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
