@@ -5,43 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#A0DCE6"
     tools:context=".managerHome">
-
-    <Button
-        android:id="@+id/viewRoomsBTN"
-        android:layout_width="219dp"
-        android:layout_height="82dp"
-        android:text="Rooms"
-        android:textSize="24sp"
-        tools:layout_editor_absoluteX="96dp"
-        tools:layout_editor_absoluteY="324dp" />
-
-    <Button
-        android:id="@+id/viewBookingsBTN"
-        android:layout_width="218dp"
-        android:layout_height="90dp"
-        android:text="Bookings"
-        android:textSize="24sp"
-        tools:layout_editor_absoluteX="96dp"
-        tools:layout_editor_absoluteY="153dp" />
-
-    <Button
-        android:id="@+id/viewRequestsBTN"
-        android:layout_width="218dp"
-        android:layout_height="81dp"
-        android:text="Requests"
-        android:textSize="24sp"
-        tools:layout_editor_absoluteX="96dp"
-        tools:layout_editor_absoluteY="243dp" />
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello, <username>"
-        android:textSize="20sp"
-        tools:layout_editor_absoluteX="123dp"
-        tools:layout_editor_absoluteY="76dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
