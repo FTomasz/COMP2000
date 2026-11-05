@@ -1,6 +1,8 @@
 package com.example.comp2000;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +17,18 @@ public class viewRooms extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_rooms);
+
+        Spinner roomSpinner = findViewById(R.id.roomSpinner);
+
+//        all info will be pulled from a live database where the room info is stored
+        String[] rooms = {"Room 1", "Room 2", "Room 3", "Room 4"};
+
+        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, rooms);
+        roomAdapter.setDropDownViewResource(R.layout.spinner_item);
+        roomSpinner.setAdapter(roomAdapter);
+
+
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
