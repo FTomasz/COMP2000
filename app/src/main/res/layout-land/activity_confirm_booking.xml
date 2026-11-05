@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A0DCE6"
+    tools:context=".confirmBooking">
+
+    <Button
+        android:id="@+id/confirmBookingBTN"
+        android:layout_width="284dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#4CAF50"
+        android:text="Confirm booking details"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/amendBookingBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bookingDetailsConfirmation" />
+
+    <Button
+        android:id="@+id/amendBookingBTN"
+        android:layout_width="245dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="64dp"
+        android:backgroundTint="#AA0000"
+        android:text="Amend booking"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/confirmBookingBTN" />
+
+    <TextView
+        android:id="@+id/confirmBookingBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="11dp"
+        android:background="#409BB3"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Confirm Booking"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/bookingDetailsConfirmation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/bookingDetailsConfirmation"
+        android:layout_width="205dp"
+        android:layout_height="88dp"
+        android:layout_marginBottom="80dp"
+        android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toTopOf="@+id/confirmBookingBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/confirmBookingBanner" />
+</androidx.constraintlayout.widget.ConstraintLayout>

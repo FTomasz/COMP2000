@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A0DCE6"
+    tools:context=".confirmCancellation">
+
+    <TextView
+        android:id="@+id/bookingDetailsConfirmation2"
+        android:layout_width="204dp"
+        android:layout_height="81dp"
+        android:layout_marginBottom="48dp"
+        android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toTopOf="@+id/confirmCancellationBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/confirmCancelBanner" />
+
+    <Button
+        android:id="@+id/goBackBTN"
+        android:layout_width="146dp"
+        android:layout_height="49dp"
+        android:layout_marginBottom="48dp"
+        android:backgroundTint="#4CAF50"
+        android:text="Go back"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/confirmCancellationBTN" />
+
+    <Button
+        android:id="@+id/confirmCancellationBTN"
+        android:layout_width="255dp"
+        android:layout_height="90dp"
+        android:layout_marginBottom="27dp"
+        android:backgroundTint="#AA0000"
+        android:text="Yes, I would like to cancel this booking"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/goBackBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bookingDetailsConfirmation2" />
+
+    <TextView
+        android:id="@+id/confirmCancelBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="19dp"
+        android:background="#409BB3"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Confirm Cancellation"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/bookingDetailsConfirmation2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

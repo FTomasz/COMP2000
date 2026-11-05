@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A0DCE6"
+    tools:context=".viewRequests">
+
+    <TextView
+        android:id="@+id/banner3"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"
+        android:background="#409BB3"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Requests"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/requestChipGroup"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/requestChipGroup"
+        android:layout_width="334dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="33dp"
+        android:gravity="center_horizontal"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/requestInfoHeader"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/banner3"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:id="@+id/requestInfo"
+        android:layout_width="200dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="54dp"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toTopOf="@+id/declineButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/requestInfoHeader" />
+
+    <TextView
+        android:id="@+id/requestInfoHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="18dp"
+        android:text="Request information:"
+        android:textAlignment="center"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/requestInfo"
+        app:layout_constraintEnd_toEndOf="@+id/requestInfo"
+        app:layout_constraintTop_toBottomOf="@+id/requestChipGroup" />
+
+    <Button
+        android:id="@+id/approveButton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="125dp"
+        android:layout_marginEnd="80dp"
+        android:backgroundTint="#4CAF50"
+        android:text="Approve"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@+id/declineButton"
+        app:layout_constraintEnd_toStartOf="@+id/declineButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/declineButton" />
+
+    <Button
+        android:id="@+id/declineButton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="126dp"
+        android:layout_marginBottom="41dp"
+        android:backgroundTint="#AA0000"
+        android:text="Decline"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/approveButton"
+        app:layout_constraintTop_toBottomOf="@+id/requestInfo" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
