@@ -1,8 +1,10 @@
 package com.example.comp2000;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +20,14 @@ public class viewBookings extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_bookings);
+
+        Button createBookingBTN = findViewById(R.id.createBookingBTN);
+
+        createBookingBTN.setOnClickListener(v -> {
+            Intent intent = new Intent(viewBookings.this, createBooking.class);
+            startActivity(intent);
+            finish();
+        });
 
         Spinner employeeSpinner = findViewById(R.id.employeeSpinner);
         Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
