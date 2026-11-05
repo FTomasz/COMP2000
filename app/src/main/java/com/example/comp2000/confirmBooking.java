@@ -1,6 +1,8 @@
 package com.example.comp2000;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +17,24 @@ public class confirmBooking extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_confirm_booking);
+
+
+        Button confirmBookingBTN = findViewById(R.id.confirmBookingBTN);
+        Button amendBookingBTN = findViewById(R.id.amendBookingBTN);
+
+        confirmBookingBTN.setOnClickListener(v -> {
+            Intent intent = new Intent(confirmBooking.this, managerHome.class);
+            startActivity(intent);
+            finish();
+        });
+
+        amendBookingBTN.setOnClickListener(v -> {
+            Intent intent = new Intent(confirmBooking.this, createBooking.class);
+            startActivity(intent);
+            finish();
+        });
+
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

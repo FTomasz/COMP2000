@@ -22,12 +22,20 @@ public class viewBookings extends AppCompatActivity {
         setContentView(R.layout.activity_view_bookings);
 
         Button createBookingBTN = findViewById(R.id.createBookingBTN);
+        Button cancelBookingBTN = findViewById(R.id.cancelBookingBTN);
 
         createBookingBTN.setOnClickListener(v -> {
             Intent intent = new Intent(viewBookings.this, createBooking.class);
             startActivity(intent);
             finish();
         });
+
+        cancelBookingBTN.setOnClickListener(v -> {
+            Intent intent = new Intent(viewBookings.this, confirmCancellation.class);
+            startActivity(intent);
+            finish();
+        });
+
 
         Spinner employeeSpinner = findViewById(R.id.employeeSpinner);
         Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
