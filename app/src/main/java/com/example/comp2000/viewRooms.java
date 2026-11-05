@@ -1,9 +1,11 @@
 package com.example.comp2000;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -20,6 +22,15 @@ public class viewRooms extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_rooms);
+
+        Button createRoomBTN = findViewById(R.id.createRoomBTN);
+
+        createRoomBTN.setOnClickListener(v -> {
+            Intent intent = new Intent(viewRooms.this, createRoom.class);
+            startActivity(intent);
+            finish();
+        });
+
 
         Spinner roomSpinner = findViewById(R.id.roomSpinner);
 
