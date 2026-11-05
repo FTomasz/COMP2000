@@ -1,8 +1,11 @@
 package com.example.comp2000;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,12 +25,24 @@ public class viewRooms extends AppCompatActivity {
 
 //        all info will be pulled from a live database where the room info is stored
         String[] rooms = {"Room 1", "Room 2", "Room 3", "Room 4"};
+        TextView roomInfo = findViewById(R.id.roomInfo);
 
         ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, rooms);
         roomAdapter.setDropDownViewResource(R.layout.spinner_item);
         roomSpinner.setAdapter(roomAdapter);
 
+        roomSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedRoom = parent.getItemAtPosition(position).toString() + " info";
+                roomInfo.setText(selectedRoom);
+            }
 
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
