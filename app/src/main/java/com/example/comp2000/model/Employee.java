@@ -13,7 +13,8 @@ public class Employee {
     private String contact;
     private String usertype;
 
-    public Employee(String firstname, String lastname, String email, String contact, String usertype){
+    public Employee(String username, String firstname, String lastname, String email, String contact, String usertype){
+        this.username = username;
         this.firstname = firstname;
         this.lastname = lastname;
         this.email = email;
@@ -21,8 +22,9 @@ public class Employee {
         this.usertype = usertype;
     }
 
-    public Employee(String id, String firstname, String lastname, String email, String contact, String usertype){
+    public Employee(String id, String username, String firstname, String lastname, String email, String contact, String usertype){
         this.id = id;
+        this.username = username;
         this.firstname = firstname;
         this.lastname = lastname;
         this.email = email;
@@ -52,4 +54,8 @@ public class Employee {
 
     public String getUsertype(){return usertype;}
     public void setUsertype(String usertype){this.usertype = usertype;}
+
+    public String getUsername() {return username;}
+
+    public void setUsername(String username) {this.username = username;}
 }

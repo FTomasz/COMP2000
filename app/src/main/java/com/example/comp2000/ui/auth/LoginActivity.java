@@ -24,6 +24,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         EmployeeService.getAllEmployees(this);
+        EmployeeService.getEmployeeByUsername(this, "Marie.Hastings");
 
         Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(v -> {
