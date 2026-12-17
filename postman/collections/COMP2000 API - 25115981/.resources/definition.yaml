@@ -1,0 +1,4 @@
+$kind: collection
+variables:
+  student_id: ""
+  base_url: ""
