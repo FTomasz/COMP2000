@@ -1,6 +1,9 @@
 package com.example.comp2000.model;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Employee {
+    @SerializedName("_id")
     private String id;
     private String username;
     private String password;
@@ -30,6 +33,7 @@ public class Employee {
     //getters & setters
     public String getId() {return id;}
     //set ID not needed due to API autosetting the id when the employee is created.
+
 //    public void setId(String id) {this.id = id;}
 //    public void setId(int id) {this.id = String.valueOf(id);}
 
