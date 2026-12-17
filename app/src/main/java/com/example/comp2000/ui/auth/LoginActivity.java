@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
+import com.example.comp2000.model.Employee;
+import com.example.comp2000.model.EmployeeService;
 import com.example.comp2000.ui.home.HomeActivity;
 
 public class LoginActivity extends AppCompatActivity {
@@ -20,6 +22,8 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
+
+        EmployeeService.getAllEmployees(this);
 
         Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(v -> {

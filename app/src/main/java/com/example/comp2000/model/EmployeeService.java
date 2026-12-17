@@ -1,0 +1,77 @@
+package com.example.comp2000.model;
+
+import android.content.Context;
+import android.util.Log;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.google.gson.Gson; //allows to convert the entire json response to java objects
+import com.google.gson.reflect.TypeToken;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.lang.reflect.Type;
+import java.util.List;
+public class EmployeeService {
+    static String STUDENT_ID = ApiConfig.STUDENT_ID;
+    static String BASE_URL = ApiConfig.BASE_URL;
+    private static RequestQueue requestQueue;
+    private static final Gson gson = new Gson();
+
+    //initialise RequestQueue
+    private static void initQueue(Context context) {
+        if (requestQueue == null){
+            requestQueue = Volley.newRequestQueue(context.getApplicationContext());
+        }
+    }
+
+    //get all employees
+    public static void getAllEmployees(Context context){
+        initQueue(context);
+        String url = BASE_URL + "read_all_users" + STUDENT_ID;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        try {
+                            JSONArray employeesArray = response.getJSONArray("users");
+
+                            Type listType = new TypeToken<List<Employee>>() {}.getType();
+                            List<Employee> employees = gson.fromJson(employeesArray.toString(), listType);
+
+                            //onSuccess - log employee details
+                            for (Employee employee :employees){
+                                Log.d("EmployeeInfo", "ID: " + employee.getId() +
+                                        "\nFirstname: " + employee.getFirstname() +
+                                        "\nLastname: " + employee.getLastname() +
+                                        "\nEmail: " + employee.getEmail() +
+                                        "\nContact: " + employee.getContact() +
+                                        "\nUsertype: " + employee.getUsertype());
+                            }
+
+                        } catch (JSONException e) {
+                            Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        //onError - log error
+                        Log.e("EmployeeError", "Error retrieving Employees: " + error.getMessage());
+                    }
+                }
+                );
+        requestQueue.add(request);
+    }
+}
