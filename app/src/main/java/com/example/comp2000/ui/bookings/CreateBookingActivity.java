@@ -1,11 +1,10 @@
-package com.example.comp2000;
+package com.example.comp2000.ui.bookings;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,7 +12,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class createBooking extends AppCompatActivity {
+import com.example.comp2000.R;
+
+public class CreateBookingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,7 +25,7 @@ public class createBooking extends AppCompatActivity {
         Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
 
         submitBookingBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(createBooking.this, confirmBooking.class);
+            Intent intent = new Intent(CreateBookingActivity.this, ConfirmBookingActivity.class);
             startActivity(intent);
             finish();
         });

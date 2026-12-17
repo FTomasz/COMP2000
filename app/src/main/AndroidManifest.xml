@@ -12,31 +12,31 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.COMP2000">
         <activity
-            android:name=".confirmBooking"
+            android:name=".ui.bookings.ConfirmBookingActivity"
             android:exported="false" />
         <activity
-            android:name=".confirmCancellation"
+            android:name=".ui.bookings.ConfirmCancellationActivity"
             android:exported="false" />
         <activity
-            android:name=".createRoom"
+            android:name=".ui.rooms.CreateRoomActivity"
             android:exported="false" />
         <activity
-            android:name=".viewRooms"
+            android:name=".ui.rooms.RoomsActivity"
             android:exported="false" />
         <activity
-            android:name=".viewBookings"
+            android:name=".ui.bookings.BookingsActivity"
             android:exported="false" />
         <activity
-            android:name=".viewRequests"
+            android:name=".ui.requests.RequestsActivity"
             android:exported="false" />
         <activity
-            android:name=".createBooking"
+            android:name=".ui.bookings.CreateBookingActivity"
             android:exported="false" />
         <activity
-            android:name=".managerHome"
+            android:name=".ui.home.HomeActivity"
             android:exported="false" />
         <activity
-            android:name=".loginActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

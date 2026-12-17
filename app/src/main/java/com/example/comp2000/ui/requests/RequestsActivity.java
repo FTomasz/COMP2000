@@ -1,7 +1,8 @@
-package com.example.comp2000;
+package com.example.comp2000.ui.requests;
 
 import android.os.Bundle;
 
+import com.example.comp2000.R;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import android.view.View;
@@ -14,7 +15,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class viewRequests extends AppCompatActivity {
+public class RequestsActivity extends AppCompatActivity {
 
 
     @Override

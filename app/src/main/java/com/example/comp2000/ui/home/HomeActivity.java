@@ -1,4 +1,4 @@
-package com.example.comp2000;
+package com.example.comp2000.ui.home;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,32 +10,37 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class managerHome extends AppCompatActivity {
+import com.example.comp2000.R;
+import com.example.comp2000.ui.bookings.BookingsActivity;
+import com.example.comp2000.ui.requests.RequestsActivity;
+import com.example.comp2000.ui.rooms.RoomsActivity;
+
+public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_manager_home);
+        setContentView(R.layout.activity_home);
 
         Button viewBookingsBTN = findViewById(R.id.viewBookingsBTN);
         Button viewRequestsBTN = findViewById(R.id.viewRequestsBTN);
         Button viewRoomsBTN = findViewById(R.id.viewRoomsBTN);
 
         viewBookingsBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(managerHome.this, viewBookings.class);
+            Intent intent = new Intent(HomeActivity.this, BookingsActivity.class);
             startActivity(intent);
             finish();
         });
 
         viewRequestsBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(managerHome.this, viewRequests.class);
+            Intent intent = new Intent(HomeActivity.this, RequestsActivity.class);
             startActivity(intent);
             finish();
         });
 
         viewRoomsBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(managerHome.this, viewRooms.class);
+            Intent intent = new Intent(HomeActivity.this, RoomsActivity.class);
             startActivity(intent);
             finish();
         });

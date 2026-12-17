@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#A0DCE6"
-    tools:context=".viewRooms">
+    tools:context=".ui.rooms.RoomsActivity">
 
     <TextView
         android:id="@+id/roomsBanner"

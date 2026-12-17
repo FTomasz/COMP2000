@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#A0DCE6"
-    tools:context=".confirmCancellation">
+    tools:context=".ui.bookings.ConfirmCancellationActivity">
 
     <TextView
         android:id="@+id/bookingDetailsConfirmation2"

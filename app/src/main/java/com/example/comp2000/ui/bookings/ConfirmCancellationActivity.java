@@ -1,4 +1,4 @@
-package com.example.comp2000;
+package com.example.comp2000.ui.bookings;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,7 +10,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class confirmCancellation extends AppCompatActivity {
+import com.example.comp2000.R;
+import com.example.comp2000.ui.home.HomeActivity;
+
+public class ConfirmCancellationActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,13 +25,13 @@ public class confirmCancellation extends AppCompatActivity {
         Button goBackBTN = findViewById(R.id.goBackBTN);
 
         confirmCancellationBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(confirmCancellation.this, managerHome.class);
+            Intent intent = new Intent(ConfirmCancellationActivity.this, HomeActivity.class);
             startActivity(intent);
             finish();
         });
 
         goBackBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(confirmCancellation.this, viewBookings.class);
+            Intent intent = new Intent(ConfirmCancellationActivity.this, BookingsActivity.class);
             startActivity(intent);
             finish();
         });

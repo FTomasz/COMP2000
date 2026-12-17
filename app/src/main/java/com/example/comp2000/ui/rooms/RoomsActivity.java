@@ -1,4 +1,4 @@
-package com.example.comp2000;
+package com.example.comp2000.ui.rooms;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,7 +15,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class viewRooms extends AppCompatActivity {
+import com.example.comp2000.R;
+
+public class RoomsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +28,7 @@ public class viewRooms extends AppCompatActivity {
         Button createRoomBTN = findViewById(R.id.createRoomBTN);
 
         createRoomBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(viewRooms.this, createRoom.class);
+            Intent intent = new Intent(RoomsActivity.this, CreateRoomActivity.class);
             startActivity(intent);
             finish();
         });
