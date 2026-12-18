@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
 import com.example.comp2000.data.session.SessionManager;
+import com.example.comp2000.model.Employee;
 import com.example.comp2000.ui.bookings.BookingsActivity;
 import com.example.comp2000.ui.requests.RequestsActivity;
 import com.example.comp2000.ui.rooms.RoomsActivity;
@@ -31,8 +32,18 @@ public class HomeActivity extends AppCompatActivity {
         Button viewRoomsBTN = findViewById(R.id.viewRoomsBTN);
 
         TextView welcomeBanner = findViewById(R.id.welcomeBanner);
-        String welcomeString = "Welcome " + SessionManager.getUsername(this);
-        welcomeBanner.setText(welcomeString);
+
+        Employee currentUser = SessionManager.getCurrentUser(this);
+
+        if(currentUser != null) {
+            String firstname = currentUser.getFirstname();
+            String lastname = currentUser.getLastname();
+//            String usertype = currentUser.getUsertype();
+
+            String welcomeString = "Welcome " + firstname + " " + lastname;
+            welcomeBanner.setText(welcomeString);
+        }
+
 
         viewBookingsBTN.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, BookingsActivity.class);

@@ -55,7 +55,7 @@ public class LoginActivity extends AppCompatActivity {
 
                 if(employee != null && password.equals(employee.getPassword())) {
                     //save session and send user to home activity
-                    SessionManager.login(LoginActivity.this, String.valueOf(employee.getUsername()));
+                    SessionManager.login(LoginActivity.this, employee);
 
                     Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
                     startActivity(intent);
