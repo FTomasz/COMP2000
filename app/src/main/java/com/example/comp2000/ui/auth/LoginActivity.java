@@ -3,6 +3,8 @@ package com.example.comp2000.ui.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,14 +25,38 @@ public class LoginActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
 
-        EmployeeService.getAllEmployees(this);
-        EmployeeService.getEmployeeByUsername(this, "Marie.Hastings");
 
+        EditText usernameInput = findViewById(R.id.usernameTB);
+        EditText passwordInput = findViewById(R.id.passwordTB);
         Button loginButton = findViewById(R.id.loginButton);
+
+
         loginButton.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
-            startActivity(intent);
-            finish();
+            String username = usernameInput.getText().toString().trim();
+            String password = passwordInput.getText().toString();
+
+            //check if username and password have been submitted
+
+            if (username.isEmpty() || password.isEmpty()){
+                Toast.makeText(this, "Username and password are required.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            loginButton.setEnabled(false);
+
+            //check username and password against the API
+
+            EmployeeService.getEmployeeByUsername(this, username, employee -> {
+                loginButton.setEnabled(true);
+
+                if(employee != null && password.equals(employee.getPassword())) {
+                    Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+                    startActivity(intent);
+                    finish();
+                } else {
+                    Toast.makeText(this, "Invalid login credentials.", Toast.LENGTH_SHORT).show();
+                }
+            });
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {

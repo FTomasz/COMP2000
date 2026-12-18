@@ -33,49 +33,52 @@ public class EmployeeService {
     }
 
     //get all employees
-    public static void getAllEmployees(Context context){
-        initQueue(context);
-        String url = BASE_URL + "read_all_users" + STUDENT_ID;
+//    public static void getAllEmployees(Context context){
+//        initQueue(context);
+//        String url = BASE_URL + "read_all_users" + STUDENT_ID;
+//
+//        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//
+//                        try {
+//                            JSONArray employeesArray = response.getJSONArray("users");
+//
+//                            Type listType = new TypeToken<List<Employee>>() {}.getType();
+//                            List<Employee> employees = gson.fromJson(employeesArray.toString(), listType);
+//
+//                            //onSuccess - log employee details
+//                            for (Employee employee :employees){
+//                                Log.d("EmployeeInfo", "ID: " + employee.getId() +
+//                                        "\nUsername: " + employee.getUsername() +
+//                                        "\nFirstname: " + employee.getFirstname() +
+//                                        "\nLastname: " + employee.getLastname() +
+//                                        "\nEmail: " + employee.getEmail() +
+//                                        "\nContact: " + employee.getContact() +
+//                                        "\nUsertype: " + employee.getUsertype());
+//                            }
+//
+//                        } catch (JSONException e) {
+//                            Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
+//                        }
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        //onError - log error
+//                        Log.e("EmployeeError", "Error retrieving Employees: " + error.getMessage());
+//                    }
+//                }
+//                );
+//        requestQueue.add(request);
+//    }
 
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-
-                        try {
-                            JSONArray employeesArray = response.getJSONArray("users");
-
-                            Type listType = new TypeToken<List<Employee>>() {}.getType();
-                            List<Employee> employees = gson.fromJson(employeesArray.toString(), listType);
-
-                            //onSuccess - log employee details
-                            for (Employee employee :employees){
-                                Log.d("EmployeeInfo", "ID: " + employee.getId() +
-                                        "\nUsername: " + employee.getUsername() +
-                                        "\nFirstname: " + employee.getFirstname() +
-                                        "\nLastname: " + employee.getLastname() +
-                                        "\nEmail: " + employee.getEmail() +
-                                        "\nContact: " + employee.getContact() +
-                                        "\nUsertype: " + employee.getUsertype());
-                            }
-
-                        } catch (JSONException e) {
-                            Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        //onError - log error
-                        Log.e("EmployeeError", "Error retrieving Employees: " + error.getMessage());
-                    }
-                }
-                );
-        requestQueue.add(request);
+    public interface LoginCallback {
+        void onResult(Employee employee); //null if failed login
     }
-
-    public static void getEmployeeByUsername(Context context, String username){
+    public static void getEmployeeByUsername(Context context, String username, LoginCallback callback){
         initQueue(context);
         String url = BASE_URL + "read_user" + STUDENT_ID + "/" + username;
 
@@ -86,10 +89,11 @@ public class EmployeeService {
                     try {
                         JSONObject userObject = response.getJSONObject("user");
                         Employee employee = gson.fromJson(userObject.toString(), Employee.class);
+                        callback.onResult(employee);
                         // onSuccess - log employee
-                        Log.d("EmployeeInfo", "ID: " + employee.getId());
                     } catch (JSONException e) {
                         Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
+                        callback.onResult(null);
                     }
                 }
             },
@@ -97,6 +101,7 @@ public class EmployeeService {
             @Override
                 public void onErrorResponse(VolleyError error) {
                     Log.e("EmployeeError", "Error retrieving employee by username: " + error.getMessage());
+                    callback.onResult(null);
                 }
             }
         );
