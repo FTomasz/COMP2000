@@ -2,7 +2,9 @@ package com.example.comp2000.ui.home;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.se.omapi.Session;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
+import com.example.comp2000.data.session.SessionManager;
 import com.example.comp2000.ui.bookings.BookingsActivity;
 import com.example.comp2000.ui.requests.RequestsActivity;
 import com.example.comp2000.ui.rooms.RoomsActivity;
@@ -26,6 +29,10 @@ public class HomeActivity extends AppCompatActivity {
         Button viewBookingsBTN = findViewById(R.id.viewBookingsBTN);
         Button viewRequestsBTN = findViewById(R.id.viewRequestsBTN);
         Button viewRoomsBTN = findViewById(R.id.viewRoomsBTN);
+
+        TextView welcomeBanner = findViewById(R.id.welcomeBanner);
+        String welcomeString = "Welcome " + SessionManager.getUsername(this);
+        welcomeBanner.setText(welcomeString);
 
         viewBookingsBTN.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, BookingsActivity.class);
