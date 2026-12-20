@@ -4,15 +4,15 @@ public class Booking {
     private int roomId;
     private String bookingOwner;
     private String dateBooked;
-    private String dateOfBooking;
+    private String dateTimeOfBooking;
     private String status;
     private String approvedBy;
 
-    public Booking(int roomId, String name, int capacity, String type, String bookingOwner, String dateBooked, String dateOfBooking, String status, String approvedBy) {
+    public Booking(int roomId, String bookingOwner, String dateBooked, String dateTimeOfBooking, String status, String approvedBy) {
         this.roomId = roomId;
         this.bookingOwner = bookingOwner;
         this.dateBooked = dateBooked;
-        this.dateOfBooking = dateOfBooking;
+        this.dateTimeOfBooking = dateTimeOfBooking;
         this.status = status;
         this.approvedBy = approvedBy;
     }
@@ -41,12 +41,12 @@ public class Booking {
         this.dateBooked = dateBooked;
     }
 
-    public String getDateOfBooking() {
-        return dateOfBooking;
+    public String getDateTimeOfBooking() {
+        return dateTimeOfBooking;
     }
 
-    public void setDateOfBooking(String dateOfBooking) {
-        this.dateOfBooking = dateOfBooking;
+    public void setDateTimeOfBooking(String dateTimeOfBooking) {
+        this.dateTimeOfBooking = dateTimeOfBooking;
     }
 
     public String getStatus() {
