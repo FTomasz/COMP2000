@@ -2,19 +2,25 @@ package com.example.comp2000.model;
 
 public class Booking {
     private int roomId;
-    private String bookingOwner;
-    private String dateBooked;
-    private String dateTimeOfBooking;
+    private String owner;
+    private String booked_by;
+    private int start_time;
+    private int end_time;
+    private int attendees;
+    private String created_at;
     private String status;
-    private String approvedBy;
+    private String approved_by;
 
-    public Booking(int roomId, String bookingOwner, String dateBooked, String dateTimeOfBooking, String status, String approvedBy) {
+    public Booking(int roomId, String owner, String bookedBy, int startTime, int endTime, int attendees, String created_at, String status, String approved_by) {
         this.roomId = roomId;
-        this.bookingOwner = bookingOwner;
-        this.dateBooked = dateBooked;
-        this.dateTimeOfBooking = dateTimeOfBooking;
+        this.owner = owner;
+        this.booked_by = bookedBy;
+        this.start_time = startTime;
+        this.end_time = endTime;
+        this.attendees = attendees;
+        this.created_at = created_at;
         this.status = status;
-        this.approvedBy = approvedBy;
+        this.approved_by = approved_by;
     }
 
     public int getRoomId() {
@@ -25,28 +31,20 @@ public class Booking {
         this.roomId = roomId;
     }
 
-    public String getBookingOwner() {
-        return bookingOwner;
+    public String getOwner() {
+        return owner;
     }
 
-    public void setBookingOwner(String bookingOwner) {
-        this.bookingOwner = bookingOwner;
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
-    public String getDateBooked() {
-        return dateBooked;
+    public String getCreated_at() {
+        return created_at;
     }
 
-    public void setDateBooked(String dateBooked) {
-        this.dateBooked = dateBooked;
-    }
-
-    public String getDateTimeOfBooking() {
-        return dateTimeOfBooking;
-    }
-
-    public void setDateTimeOfBooking(String dateTimeOfBooking) {
-        this.dateTimeOfBooking = dateTimeOfBooking;
+    public void setCreated_at(String dateBooked) {
+        this.created_at = created_at;
     }
 
     public String getStatus() {
@@ -57,11 +55,43 @@ public class Booking {
         this.status = status;
     }
 
-    public String getApprovedBy() {
-        return approvedBy;
+    public String getApproved_by() {
+        return approved_by;
     }
 
-    public void setApprovedBy(String approvedBy) {
-        this.approvedBy = approvedBy;
+    public void setApproved_by(String approved_by) {
+        this.approved_by = approved_by;
+    }
+
+    public String getBooked_by() {
+        return booked_by;
+    }
+
+    public void setBooked_by(String booked_by) {
+        this.booked_by = booked_by;
+    }
+
+    public int getAttendees() {
+        return attendees;
+    }
+
+    public void setAttendees(int attendees) {
+        this.attendees = attendees;
+    }
+
+    public int getEnd_time() {
+        return end_time;
+    }
+
+    public void setEnd_time(int end_time) {
+        this.end_time = end_time;
+    }
+
+    public int getStart_time() {
+        return start_time;
+    }
+
+    public void setStart_time(int start_time) {
+        this.start_time = start_time;
     }
 }

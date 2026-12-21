@@ -5,8 +5,6 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-import androidx.core.database.sqlite.SQLiteDatabaseKt;
-
 import com.example.comp2000.model.Booking;
 import com.example.comp2000.model.Room;
 
@@ -14,23 +12,26 @@ public class DatabaseManager extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "office_booking_system.db";
     private static final int DATABASE_VERSION = 1;
-    //Booking(int roomId,, String bookingOwner, String dateBooked, String dateOfBooking, String status, String approvedBy) {
-    //Room(int id, String name, int capacity, String type)
 
     //ROOMS
+    //Room(int id, String name, int capacity, String type)
     private static final String TABLE_ROOMS = "rooms";
     private static final String ROOM_ID = "id";
     private static final String ROOM_NAME = "name";
-    private static final String ROOM_CAPACITY = "capacity";
     private static final String ROOM_TYPE = "type";
+    private static final String ROOM_CAPACITY = "capacity";
 
     //BOOKINGS
+    //Booking(int roomId, String owner, String bookedBy, int startTime, int endTime, int attendees, String created_at, String status, String approved_by)
     private static final String TABLE_BOOKINGS = "bookings";
     private static final String BOOKING_ID = "id";
     private static final String BOOKING_ROOM_ID = "room_id";
     private static final String BOOKING_OWNER = "owner";
-    private static final String BOOKING_DATETIME = "datetime";
-    private static final String BOOKING_FOR_DATETIME = "for_datetime";
+    private static final String BOOKING_BOOKED_BY = "booked_by";
+    private static final String BOOKING_START_TIME = "start_time";
+    private static final String BOOKING_END_TIME = "end_time";
+    private static final String BOOKING_ATTENDEES = "attendees";
+    private static final String BOOKING_CREATED_AT = "created_at";
     private static final String BOOKING_STATUS = "status";
     private static final String BOOKING_APPROVED_BY = "approved_by";
 
@@ -51,8 +52,6 @@ public class DatabaseManager extends SQLiteOpenHelper {
 
         db.execSQL(createRoomsTable);
         db.execSQL(createBookingsTable);
-
-        //TODO - add default rooms
         addDefaultRooms(db);
     }
 
