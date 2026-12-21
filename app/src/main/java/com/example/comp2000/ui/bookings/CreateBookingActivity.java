@@ -1,10 +1,13 @@
 package com.example.comp2000.ui.bookings;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +16,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
+import com.example.comp2000.data.local.DatabaseManager;
+import com.example.comp2000.model.Room;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Locale;
 
 public class CreateBookingActivity extends AppCompatActivity {
 
@@ -30,15 +40,46 @@ public class CreateBookingActivity extends AppCompatActivity {
             finish();
         });
 
+        EditText selectEndTime = findViewById(R.id.selectEndTime);
+        EditText selectStartTime = findViewById(R.id.selectStartTime);
+        EditText selectDate = findViewById(R.id.selectDate);
 
-        Spinner selectRoomSpinner = findViewById(R.id.selectRoomSpinner);
-        Spinner selectEmployeeSpinner = findViewById(R.id.selectEmployeeSpinner);
+        selectDate.setOnClickListener(v -> {
+            Calendar calendar = Calendar.getInstance();
+            DatePickerDialog datePicker = new DatePickerDialog(
+                    CreateBookingActivity.this,
+                    (view, year, month, dayOfMonth) -> {
+                        String formattedDate = String.format(Locale.UK, "%02d/%02d/%04d",
+                                dayOfMonth, month + 1, year);
+                        selectDate.setText(formattedDate);
+                    },
+                    calendar.get(Calendar.YEAR),
+                    calendar.get(Calendar.MONTH),
+                    calendar.get(Calendar.DAY_OF_MONTH)
+            );
+            datePicker.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+            datePicker.show();
+        });
 
-//        all info will be pulled from a live database
-        String[] rooms = {"Room 1", "Room 2", "Room 3", "Room 4"};
+
+
+
+        Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
+        Spinner selectEmployeeSpinner = findViewById(R.id.employeeListSpinner);
+
+        //TODO-all info will be pulled from a live database
+        DatabaseManager dbManager = new DatabaseManager(this);
+
+        List<Room> rooms = dbManager.getAllRooms();
+        List<String> roomNames = new ArrayList<>();
+
+        for(Room room : rooms){
+            roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
+        }
+
         String[] employees = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
 
-        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, rooms);
+        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
         roomAdapter.setDropDownViewResource(R.layout.spinner_item);
         selectRoomSpinner.setAdapter(roomAdapter);
 
@@ -55,4 +96,5 @@ public class CreateBookingActivity extends AppCompatActivity {
             return insets;
         });
     }
+
 }

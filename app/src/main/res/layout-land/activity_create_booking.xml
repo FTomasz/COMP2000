@@ -10,24 +10,24 @@
 
 
     <Spinner
-        android:id="@+id/selectRoomSpinner"
+        android:id="@+id/roomListSpinner"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginEnd="179dp"
-        app:layout_constraintBottom_toBottomOf="@+id/textView4"
+        app:layout_constraintBottom_toBottomOf="@+id/selectRoomLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textView4"
-        app:layout_constraintTop_toTopOf="@+id/textView4" />
+        app:layout_constraintStart_toEndOf="@+id/selectRoomLabel"
+        app:layout_constraintTop_toTopOf="@+id/selectRoomLabel" />
 
     <Spinner
-        android:id="@+id/selectEmployeeSpinner"
+        android:id="@+id/employeeListSpinner"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginEnd="179dp"
         app:layout_constraintBottom_toTopOf="@+id/submitBookingBTN"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textView5"
-        app:layout_constraintTop_toTopOf="@+id/textView5" />
+        app:layout_constraintStart_toEndOf="@+id/selectUserLabel"
+        app:layout_constraintTop_toTopOf="@+id/selectUserLabel" />
 
     <TextView
         android:id="@+id/newBookingBanner"
@@ -44,7 +44,7 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/textView4"
+        app:layout_constraintBottom_toTopOf="@+id/selectRoomLabel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -56,9 +56,9 @@
         android:layout_marginBottom="50dp"
         android:text="Submit booking"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/textView5"
-        app:layout_constraintStart_toEndOf="@+id/textView5"
-        app:layout_constraintTop_toBottomOf="@+id/textView5" />
+        app:layout_constraintEnd_toEndOf="@+id/selectUserLabel"
+        app:layout_constraintStart_toEndOf="@+id/selectUserLabel"
+        app:layout_constraintTop_toBottomOf="@+id/selectUserLabel" />
 
     <TextView
         android:id="@+id/dateLabel"
@@ -67,49 +67,49 @@
         android:layout_marginStart="152dp"
         android:text="Select Date:"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/textView5"
-        app:layout_constraintEnd_toStartOf="@+id/editTextTime"
+        app:layout_constraintBottom_toTopOf="@+id/selectUserLabel"
+        app:layout_constraintEnd_toStartOf="@+id/selectStartTime"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+        app:layout_constraintTop_toBottomOf="@+id/selectStartTimeLabel" />
 
     <TextView
-        android:id="@+id/textView5"
+        android:id="@+id/selectUserLabel"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="152dp"
         android:text="Select User:"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/submitBookingBTN"
-        app:layout_constraintEnd_toStartOf="@+id/selectEmployeeSpinner"
+        app:layout_constraintEnd_toStartOf="@+id/employeeListSpinner"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/dateLabel" />
 
     <TextView
-        android:id="@+id/textView4"
+        android:id="@+id/selectRoomLabel"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="152dp"
         android:text="Select Room:"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/textView3"
-        app:layout_constraintEnd_toStartOf="@+id/selectRoomSpinner"
+        app:layout_constraintBottom_toTopOf="@+id/selectStartTimeLabel"
+        app:layout_constraintEnd_toStartOf="@+id/roomListSpinner"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
 
     <TextView
-        android:id="@+id/textView3"
+        android:id="@+id/selectStartTimeLabel"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="152dp"
         android:text="Select Time:"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/dateLabel"
-        app:layout_constraintEnd_toStartOf="@+id/editTextDate"
+        app:layout_constraintEnd_toStartOf="@+id/selectDate"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView4" />
+        app:layout_constraintTop_toBottomOf="@+id/selectRoomLabel" />
 
     <EditText
-        android:id="@+id/editTextDate"
+        android:id="@+id/selectDate"
         android:layout_width="0dp"
         android:layout_height="60dp"
         android:layout_marginTop="60dp"
@@ -119,11 +119,11 @@
         android:inputType="date"
         app:layout_constraintBottom_toBottomOf="@+id/dateLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textView3"
-        app:layout_constraintTop_toTopOf="@+id/textView4" />
+        app:layout_constraintStart_toEndOf="@+id/selectStartTimeLabel"
+        app:layout_constraintTop_toTopOf="@+id/selectRoomLabel" />
 
     <EditText
-        android:id="@+id/editTextTime"
+        android:id="@+id/selectStartTime"
         android:layout_width="0dp"
         android:layout_height="60dp"
         android:layout_marginTop="60dp"
@@ -131,9 +131,9 @@
         android:layout_marginBottom="60dp"
         android:ems="10"
         android:inputType="time"
-        app:layout_constraintBottom_toBottomOf="@+id/textView5"
+        app:layout_constraintBottom_toBottomOf="@+id/selectUserLabel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/dateLabel"
-        app:layout_constraintTop_toTopOf="@+id/textView3" />
+        app:layout_constraintTop_toTopOf="@+id/selectStartTimeLabel" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

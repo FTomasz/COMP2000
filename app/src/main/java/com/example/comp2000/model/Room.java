@@ -6,11 +6,11 @@ public class Room {
     private String type;
     private int capacity;
 
-    public Room(int id, String name, int capacity, String type) {
+    public Room(int id, String name, String type, int capacity) {
         this.id = id;
         this.name = name;
-        this.capacity = capacity;
         this.type = type;
+        this.capacity = capacity;
     }
 
     public int getId() {

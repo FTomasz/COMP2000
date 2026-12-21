@@ -2,11 +2,15 @@ package com.example.comp2000.data.local;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.example.comp2000.model.Booking;
 import com.example.comp2000.model.Room;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseManager extends SQLiteOpenHelper {
 
@@ -50,7 +54,7 @@ public class DatabaseManager extends SQLiteOpenHelper {
         //Room(int id, String name, int capacity, String type)
         String createRoomsTable = "CREATE TABLE "+ TABLE_ROOMS + " (" +
                 ROOM_ID  + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                ROOM_NAME + " INTEGER NOT NULL, " +
+                ROOM_NAME + " TEXT NOT NULL, " +
                 ROOM_TYPE + " TEXT NOT NULL, " +
                 ROOM_CAPACITY + " INTEGER NOT NULL)";
 
@@ -59,15 +63,15 @@ public class DatabaseManager extends SQLiteOpenHelper {
         //Booking(int roomId, String owner, String bookedBy, int startTime, int endTime, int attendees, String created_at, String status, String approved_by)
         String createBookingsTable = "CREATE TABLE " + TABLE_BOOKINGS + " (" +
                 BOOKING_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                BOOKING_ROOM_ID + "INTEGER NOT NULL, " +
+                BOOKING_ROOM_ID + " INTEGER NOT NULL, " +
                 BOOKING_OWNER + " TEXT NOT NULL, " +
                 BOOKING_BOOKED_BY + " TEXT NOT NULL, " +
                 BOOKING_START_TIME + " INTEGER NOT NULL, " +
                 BOOKING_END_TIME + " INTEGER NOT NULL, " +
                 BOOKING_ATTENDEES + " INTEGER NOT NULL, " +
                 BOOKING_CREATED_AT + " INTEGER NOT NULL, " +
-                BOOKING_STATUS + "TEXT NOT NULL, " +
-                BOOKING_APPROVED_BY + "TEXT NOT NULL, " +
+                BOOKING_STATUS + " TEXT NOT NULL, " +
+                BOOKING_APPROVED_BY + " TEXT, " +
                 "FOREIGN KEY(" + BOOKING_ROOM_ID + ") REFERENCES " + TABLE_ROOMS + "(" + ROOM_ID + ") ON DELETE CASCADE)";
                 ;
 
@@ -97,5 +101,27 @@ public class DatabaseManager extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_ROOMS);
         onCreate(db);
+    }
+
+    //ROOMS METHODS
+    public List<Room> getAllRooms() {
+        String query = "SELECT * FROM " + TABLE_ROOMS;
+        String[] args = null;
+        List<Room> rooms = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(query, args);
+
+        if (cursor.moveToFirst()) {
+            do {
+                rooms.add(new Room(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(ROOM_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(ROOM_NAME)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(ROOM_TYPE)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(ROOM_CAPACITY))
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return rooms;
     }
 }
