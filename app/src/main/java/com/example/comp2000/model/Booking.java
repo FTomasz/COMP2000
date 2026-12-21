@@ -4,14 +4,14 @@ public class Booking {
     private int roomId;
     private String owner;
     private String booked_by;
-    private int start_time;
-    private int end_time;
+    private long start_time;
+    private long end_time;
     private int attendees;
-    private String created_at;
+    private long created_at;
     private String status;
     private String approved_by;
 
-    public Booking(int roomId, String owner, String bookedBy, int startTime, int endTime, int attendees, String created_at, String status, String approved_by) {
+    public Booking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, long created_at, String status, String approved_by) {
         this.roomId = roomId;
         this.owner = owner;
         this.booked_by = bookedBy;
@@ -39,11 +39,11 @@ public class Booking {
         this.owner = owner;
     }
 
-    public String getCreated_at() {
+    public long getCreated_at() {
         return created_at;
     }
 
-    public void setCreated_at(String dateBooked) {
+    public void setCreated_at(long created_at) {
         this.created_at = created_at;
     }
 
@@ -79,19 +79,19 @@ public class Booking {
         this.attendees = attendees;
     }
 
-    public int getEnd_time() {
+    public long getEnd_time() {
         return end_time;
     }
 
-    public void setEnd_time(int end_time) {
+    public void setEnd_time(long end_time) {
         this.end_time = end_time;
     }
 
-    public int getStart_time() {
+    public long getStart_time() {
         return start_time;
     }
 
-    public void setStart_time(int start_time) {
+    public void setStart_time(long start_time) {
         this.start_time = start_time;
     }
 }

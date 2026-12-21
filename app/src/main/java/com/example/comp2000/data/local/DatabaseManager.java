@@ -47,8 +47,29 @@ public class DatabaseManager extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String createRoomsTable = "";// TODO - create tables SQL
-        String createBookingsTable = "";
+        //Room(int id, String name, int capacity, String type)
+        String createRoomsTable = "CREATE TABLE "+ TABLE_ROOMS + " (" +
+                ROOM_ID  + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                ROOM_NAME + " INTEGER NOT NULL, " +
+                ROOM_TYPE + " TEXT NOT NULL, " +
+                ROOM_CAPACITY + " INTEGER NOT NULL)";
+
+                // TODO - create tables SQL
+
+        //Booking(int roomId, String owner, String bookedBy, int startTime, int endTime, int attendees, String created_at, String status, String approved_by)
+        String createBookingsTable = "CREATE TABLE " + TABLE_BOOKINGS + " (" +
+                BOOKING_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                BOOKING_ROOM_ID + "INTEGER NOT NULL, " +
+                BOOKING_OWNER + " TEXT NOT NULL, " +
+                BOOKING_BOOKED_BY + " TEXT NOT NULL, " +
+                BOOKING_START_TIME + " INTEGER NOT NULL, " +
+                BOOKING_END_TIME + " INTEGER NOT NULL, " +
+                BOOKING_ATTENDEES + " INTEGER NOT NULL, " +
+                BOOKING_CREATED_AT + " INTEGER NOT NULL, " +
+                BOOKING_STATUS + "TEXT NOT NULL, " +
+                BOOKING_APPROVED_BY + "TEXT NOT NULL, " +
+                "FOREIGN KEY(" + BOOKING_ROOM_ID + ") REFERENCES " + TABLE_ROOMS + "(" + ROOM_ID + ") ON DELETE CASCADE)";
+                ;
 
         db.execSQL(createRoomsTable);
         db.execSQL(createBookingsTable);
