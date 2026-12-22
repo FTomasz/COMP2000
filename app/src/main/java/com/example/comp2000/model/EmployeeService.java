@@ -32,23 +32,27 @@ public class EmployeeService {
         }
     }
 
-    //get all employees
-//    public static void getAllEmployees(Context context){
-//        initQueue(context);
-//        String url = BASE_URL + "read_all_users" + STUDENT_ID;
-//
-//        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
-//                new Response.Listener<JSONObject>() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//
-//                        try {
-//                            JSONArray employeesArray = response.getJSONArray("users");
-//
-//                            Type listType = new TypeToken<List<Employee>>() {}.getType();
-//                            List<Employee> employees = gson.fromJson(employeesArray.toString(), listType);
-//
-//                            //onSuccess - log employee details
+    public interface EmployeesCallback {
+        void onResult(List<Employee> employees);
+    }
+    public static void getAllEmployees(Context context, EmployeesCallback callback){
+        initQueue(context);
+        String url = BASE_URL + "read_all_users" + STUDENT_ID;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        try {
+                            JSONArray employeesArray = response.getJSONArray("users");
+
+                            Type listType = new TypeToken<List<Employee>>() {}.getType();
+                            List<Employee> employees = gson.fromJson(employeesArray.toString(), listType);
+
+                            callback.onResult(employees);
+
+                            //onSuccess - log employee details
 //                            for (Employee employee :employees){
 //                                Log.d("EmployeeInfo", "ID: " + employee.getId() +
 //                                        "\nUsername: " + employee.getUsername() +
@@ -58,22 +62,24 @@ public class EmployeeService {
 //                                        "\nContact: " + employee.getContact() +
 //                                        "\nUsertype: " + employee.getUsertype());
 //                            }
-//
-//                        } catch (JSONException e) {
-//                            Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
-//                        }
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        //onError - log error
-//                        Log.e("EmployeeError", "Error retrieving Employees: " + error.getMessage());
-//                    }
-//                }
-//                );
-//        requestQueue.add(request);
-//    }
+
+                        } catch (JSONException e) {
+                            Log.e("EmployeeError", "JSON Parsing Error: " + e.getMessage());
+                            callback.onResult(null);
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        //onError - log error
+                        Log.e("EmployeeError", "Error retrieving Employees: " + error.getMessage());
+                        callback.onResult(null);
+                    }
+                }
+                );
+        requestQueue.add(request);
+    }
 
     public interface LoginCallback {
         void onResult(Employee employee); //null if failed login

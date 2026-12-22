@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,14 +19,20 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
 import com.example.comp2000.data.local.DatabaseManager;
+import com.example.comp2000.model.Employee;
+import com.example.comp2000.model.EmployeeService;
 import com.example.comp2000.model.Room;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
 public class CreateBookingActivity extends AppCompatActivity {
+
+    private List<Employee> employeeList = new ArrayList<>(); //stored at class level so can be accessed by other classes
+    private List<Room> rooms = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,30 +76,40 @@ public class CreateBookingActivity extends AppCompatActivity {
 
 
         Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
-        Spinner selectEmployeeSpinner = findViewById(R.id.employeeListSpinner);
+        Spinner employeeListSpinner = findViewById(R.id.employeeListSpinner);
 
         DatabaseManager dbManager = new DatabaseManager(this);
 
-        List<Room> rooms = dbManager.getAllRooms();
+        rooms = dbManager.getAllRooms();
         List<String> roomNames = new ArrayList<>();
 
         for(Room room : rooms){
             roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
         }
 
-        //TODO - list of employees from the API
-        String[] employees = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
-
         ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
         roomAdapter.setDropDownViewResource(R.layout.spinner_item);
         selectRoomSpinner.setAdapter(roomAdapter);
 
+        //TODO - list of employees from the API
+        //String[] employees = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
 
-        ArrayAdapter<String> employeeAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, employees);
-        employeeAdapter.setDropDownViewResource(R.layout.spinner_item);
-        selectEmployeeSpinner.setAdapter(employeeAdapter);
+        EmployeeService.getAllEmployees(this, employees -> {
+            if(employees != null) {
+                employeeList = employees;
+                List<String> employeeNames = new ArrayList<>();
 
+                for (Employee employee : employees){
+                    employeeNames.add(employee.getFirstname() + " " + employee.getLastname());
+                }
 
+                ArrayAdapter<String> employeeAdapter = new ArrayAdapter<>(CreateBookingActivity.this, R.layout.spinner_item, employeeNames);
+                employeeAdapter.setDropDownViewResource(R.layout.spinner_item);
+                employeeListSpinner.setAdapter(employeeAdapter);
+            } else {
+                Toast.makeText(CreateBookingActivity.this, "Unable to load employees", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
