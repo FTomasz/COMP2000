@@ -1,6 +1,7 @@
 package com.example.comp2000.ui.bookings;
 
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
@@ -61,13 +62,15 @@ public class CreateBookingActivity extends AppCompatActivity {
             datePicker.show();
         });
 
+        selectStartTime.setOnClickListener(v -> showTimePicker(selectStartTime));
+        selectEndTime.setOnClickListener(v -> showTimePicker(selectEndTime));
+
 
 
 
         Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
         Spinner selectEmployeeSpinner = findViewById(R.id.employeeListSpinner);
 
-        //TODO-all info will be pulled from a live database
         DatabaseManager dbManager = new DatabaseManager(this);
 
         List<Room> rooms = dbManager.getAllRooms();
@@ -77,6 +80,7 @@ public class CreateBookingActivity extends AppCompatActivity {
             roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
         }
 
+        //TODO - list of employees from the API
         String[] employees = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
 
         ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
@@ -97,4 +101,18 @@ public class CreateBookingActivity extends AppCompatActivity {
         });
     }
 
+    private void showTimePicker(EditText edittext) {
+        Calendar calendar = Calendar.getInstance();
+        TimePickerDialog timePickerDialog = new TimePickerDialog(
+                this,
+                (view, hourOfDay, minute) -> {
+                    String formattedTime = String.format(Locale.UK, "%02d:%02d", hourOfDay, minute);
+                    edittext.setText(formattedTime);
+                },
+                calendar.get(Calendar.HOUR_OF_DAY),
+                calendar.get(Calendar.MINUTE),
+                true
+                );
+        timePickerDialog.show();
+    }
 }
