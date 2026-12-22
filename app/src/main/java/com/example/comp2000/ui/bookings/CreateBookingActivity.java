@@ -4,11 +4,11 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.se.omapi.Session;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,8 +22,8 @@ import com.example.comp2000.data.local.DatabaseManager;
 import com.example.comp2000.model.Employee;
 import com.example.comp2000.model.EmployeeService;
 import com.example.comp2000.model.Room;
+import com.example.comp2000.data.session.SessionManager;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -39,14 +39,6 @@ public class CreateBookingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_booking);
-
-        Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
-
-        submitBookingBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(CreateBookingActivity.this, ConfirmBookingActivity.class);
-            startActivity(intent);
-            finish();
-        });
 
         EditText selectEndTime = findViewById(R.id.selectEndTime);
         EditText selectStartTime = findViewById(R.id.selectStartTime);
@@ -91,9 +83,6 @@ public class CreateBookingActivity extends AppCompatActivity {
         roomAdapter.setDropDownViewResource(R.layout.spinner_item);
         selectRoomSpinner.setAdapter(roomAdapter);
 
-        //TODO - list of employees from the API
-        //String[] employees = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
-
         EmployeeService.getAllEmployees(this, employees -> {
             if(employees != null) {
                 employeeList = employees;
@@ -109,6 +98,46 @@ public class CreateBookingActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(CreateBookingActivity.this, "Unable to load employees", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
+        Employee currentUser = SessionManager.getCurrentUser(this);
+        //boolean isManager = currentUser != null && "manager".equalsIgnoreCase(currentUser.getUsertype());
+
+        submitBookingBTN.setOnClickListener(v -> {
+
+            String date = selectDate.getText().toString().trim();
+            String startTime = selectStartTime.getText().toString().trim();
+            String endTime = selectEndTime.getText().toString().trim();
+
+            if (date.isEmpty() || startTime.isEmpty() || endTime.isEmpty()) {
+                Toast.makeText(this, "Please ensure all fields are filled in before submitting.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if(endTime.compareTo(startTime) <= 0) {
+                Toast.makeText(this, "The end time cannot be before the start time!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Room selectedRoom = rooms.get(selectRoomSpinner.getSelectedItemPosition());
+
+            Employee selectedEmployee = employeeList.get(employeeListSpinner.getSelectedItemPosition());
+            String bookedForId = selectedEmployee.getId();
+            String bookedForName = selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname();
+
+
+            Intent intent = new Intent(CreateBookingActivity.this, ConfirmBookingActivity.class);
+            intent.putExtra("ROOM_ID", selectedRoom.getId());
+            intent.putExtra("ROOM_NAME", selectedRoom.getName());
+            intent.putExtra("ROOM_TYPE", selectedRoom.getType());
+            intent.putExtra("ROOM_CAPACITY", selectedRoom.getCapacity());
+            intent.putExtra("DATE", date);
+            intent.putExtra("START_TIME", startTime);
+            intent.putExtra("END_TIME", endTime);
+            intent.putExtra("BOOKED_FOR_ID", bookedForId);
+            intent.putExtra("BOOKED_FOR_NAME", bookedForName);
+            startActivity(intent);
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {

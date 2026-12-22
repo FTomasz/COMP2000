@@ -10,8 +10,8 @@
 
     <Button
         android:id="@+id/confirmBookingBTN"
-        android:layout_width="248dp"
-        android:layout_height="150dp"
+        android:layout_width="253dp"
+        android:layout_height="78dp"
         android:layout_marginBottom="13dp"
         android:backgroundTint="#4CAF50"
         android:text="Confirm booking details"
@@ -23,9 +23,9 @@
 
     <Button
         android:id="@+id/amendBookingBTN"
-        android:layout_width="245dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="294dp"
+        android:layout_width="258dp"
+        android:layout_height="83dp"
+        android:layout_marginBottom="107dp"
         android:backgroundTint="#AA0000"
         android:text="Amend booking"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -56,9 +56,9 @@
 
     <TextView
         android:id="@+id/bookingDetailsConfirmation"
-        android:layout_width="199dp"
+        android:layout_width="209dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="29dp"
+        android:layout_marginBottom="34dp"
         android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
         android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@+id/confirmBookingBTN"
