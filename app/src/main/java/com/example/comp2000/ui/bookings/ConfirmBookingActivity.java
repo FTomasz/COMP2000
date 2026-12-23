@@ -41,6 +41,7 @@ public class ConfirmBookingActivity extends AppCompatActivity {
         TextView bookingDetails = findViewById(R.id.bookingDetailsConfirmation);
 
         Intent incomingIntent = getIntent();
+        int amendBookingId = incomingIntent.getIntExtra("AMEND_BOOKING_ID", -1);
         int roomId = incomingIntent.getIntExtra("ROOM_ID", -1);
         String roomName = incomingIntent.getStringExtra("ROOM_NAME");
         String roomType = incomingIntent.getStringExtra("ROOM_TYPE");
@@ -60,7 +61,6 @@ public class ConfirmBookingActivity extends AppCompatActivity {
 
 
         confirmBookingBTN.setOnClickListener(v -> {
-            //TODO - add booking to database
             //insertBooking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy){
             DatabaseManager db = new DatabaseManager(ConfirmBookingActivity.this);
             Employee currentUser = SessionManager.getCurrentUser(ConfirmBookingActivity.this);
@@ -80,7 +80,12 @@ public class ConfirmBookingActivity extends AppCompatActivity {
             String approvedBy = isManager ? currentUser.getUsername() : null;
             String bookedBy = currentUser.getUsername();
 
-            boolean isSaved = db.insertBooking(roomId, bookedForName, bookedBy, startTimestamp, endTimestamp, roomCapacity, status, approvedBy);
+            boolean isSaved;
+            if (amendBookingId != -1){
+                isSaved = db.amendBooking(amendBookingId, roomId, bookedForName, bookedBy, startTimestamp, endTimestamp, roomCapacity, status, approvedBy);
+            } else {
+                isSaved = db.insertBooking(roomId, bookedForName, bookedBy, startTimestamp, endTimestamp, roomCapacity, status, approvedBy);
+            }
 
             if (isSaved) {
                 String toastMessage = isManager ? "Booking confirmed!" : "Booking request submitted successfully";

@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -19,13 +20,16 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
 import com.example.comp2000.data.local.DatabaseManager;
+import com.example.comp2000.model.Booking;
 import com.example.comp2000.model.Employee;
 import com.example.comp2000.model.EmployeeService;
 import com.example.comp2000.model.Room;
 import com.example.comp2000.data.session.SessionManager;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -33,6 +37,8 @@ public class CreateBookingActivity extends AppCompatActivity {
 
     private List<Employee> employeeList = new ArrayList<>(); //stored at class level so can be accessed by other classes
     private List<Room> rooms = new ArrayList<>();
+    //initialise booking to be amended if sent with the intent
+    private Booking amendBooking = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +49,54 @@ public class CreateBookingActivity extends AppCompatActivity {
         EditText selectEndTime = findViewById(R.id.selectEndTime);
         EditText selectStartTime = findViewById(R.id.selectStartTime);
         EditText selectDate = findViewById(R.id.selectDate);
+
+        Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
+        Spinner employeeListSpinner = findViewById(R.id.employeeListSpinner);
+
+        DatabaseManager db = new DatabaseManager(this);
+
+        rooms = db.getAllRooms();
+        List<String> roomNames = new ArrayList<>();
+
+        Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
+        Employee currentUser = SessionManager.getCurrentUser(this);
+
+        TextView banner = findViewById(R.id.newBookingBanner);
+
+        for(Room room : rooms){
+            roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
+        }
+
+        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
+        roomAdapter.setDropDownViewResource(R.layout.spinner_item);
+        selectRoomSpinner.setAdapter(roomAdapter);
+
+        if(getIntent().hasExtra("AMEND_BOOKING")){
+            amendBooking = (Booking) getIntent().getSerializableExtra("AMEND_BOOKING");
+            banner.setText("Amend Booking");
+            submitBookingBTN.setText("Save changes");
+        }
+
+        if(amendBooking != null) {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.UK);
+            SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", Locale.UK);
+
+            selectDate.setText(dateFormat.format(new Date(amendBooking.getStart_time())));
+            selectStartTime.setText(timeFormat.format(new Date(amendBooking.getStart_time())));
+            selectEndTime.setText(timeFormat.format(new Date(amendBooking.getEnd_time())));
+
+            for (int i = 0; i < rooms.size(); i++) {
+                if(rooms.get(i).getId() == amendBooking.getRoomId()) {
+                    selectRoomSpinner.setSelection(i);
+                    break;
+                }
+            }
+
+        }
+
+        //LISTENERS
+        selectStartTime.setOnClickListener(v -> showTimePicker(selectStartTime));
+        selectEndTime.setOnClickListener(v -> showTimePicker(selectEndTime));
 
         selectDate.setOnClickListener(v -> {
             Calendar calendar = Calendar.getInstance();
@@ -61,27 +115,6 @@ public class CreateBookingActivity extends AppCompatActivity {
             datePicker.show();
         });
 
-        selectStartTime.setOnClickListener(v -> showTimePicker(selectStartTime));
-        selectEndTime.setOnClickListener(v -> showTimePicker(selectEndTime));
-
-
-
-
-        Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
-        Spinner employeeListSpinner = findViewById(R.id.employeeListSpinner);
-
-        DatabaseManager dbManager = new DatabaseManager(this);
-
-        rooms = dbManager.getAllRooms();
-        List<String> roomNames = new ArrayList<>();
-
-        for(Room room : rooms){
-            roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
-        }
-
-        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
-        roomAdapter.setDropDownViewResource(R.layout.spinner_item);
-        selectRoomSpinner.setAdapter(roomAdapter);
 
         EmployeeService.getAllEmployees(this, employees -> {
             if(employees != null) {
@@ -95,14 +128,21 @@ public class CreateBookingActivity extends AppCompatActivity {
                 ArrayAdapter<String> employeeAdapter = new ArrayAdapter<>(CreateBookingActivity.this, R.layout.spinner_item, employeeNames);
                 employeeAdapter.setDropDownViewResource(R.layout.spinner_item);
                 employeeListSpinner.setAdapter(employeeAdapter);
+
+                if(amendBooking != null) {
+                    for (int i = 0; i < employeeList.size(); i++) {
+                        String employeeName = employeeList.get(i).getFirstname() + " " + employeeList.get(i).getLastname();
+                        if (employeeName.equalsIgnoreCase(amendBooking.getOwner())) {
+                            employeeListSpinner.setSelection(i);
+                            break;
+                        }
+                    }
+                }
             } else {
                 Toast.makeText(CreateBookingActivity.this, "Unable to load employees", Toast.LENGTH_SHORT).show();
             }
         });
 
-        Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
-        Employee currentUser = SessionManager.getCurrentUser(this);
-        //boolean isManager = currentUser != null && "manager".equalsIgnoreCase(currentUser.getUsertype());
 
         submitBookingBTN.setOnClickListener(v -> {
 
@@ -128,6 +168,11 @@ public class CreateBookingActivity extends AppCompatActivity {
 
 
             Intent intent = new Intent(CreateBookingActivity.this, ConfirmBookingActivity.class);
+
+            if (amendBooking != null) {
+                intent.putExtra("AMEND_BOOKING_ID", amendBooking.getId());
+            }
+
             intent.putExtra("ROOM_ID", selectedRoom.getId());
             intent.putExtra("ROOM_NAME", selectedRoom.getName());
             intent.putExtra("ROOM_TYPE", selectedRoom.getType());

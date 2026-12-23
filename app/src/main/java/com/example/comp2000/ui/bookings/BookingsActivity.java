@@ -81,6 +81,14 @@ public class BookingsActivity extends AppCompatActivity {
             finish();
         });
 
+        amendBookingBTN.setOnClickListener(v -> {
+            int selectedBookingInt = bookingSpinner.getSelectedItemPosition();
+            Booking selectedBooking = bookings.get(selectedBookingInt);
+
+            Intent intent = new Intent(BookingsActivity.this, CreateBookingActivity.class);
+            intent.putExtra("AMEND_BOOKING", selectedBooking);
+        });
+
         cancelBookingBTN.setOnClickListener(v -> {
             int selectedBookingInt = bookingSpinner.getSelectedItemPosition();
 

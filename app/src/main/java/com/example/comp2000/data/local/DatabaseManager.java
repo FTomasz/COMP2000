@@ -138,9 +138,22 @@ public class DatabaseManager extends SQLiteOpenHelper {
         return bookings;
     }
 
-    //TODO -Update booking
-    //TODO -Delete booking
+    public boolean amendBooking(int amendBookingId, int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
 
+        cv.put(BOOKING_ROOM_ID, roomId);
+        cv.put(BOOKING_OWNER, owner);
+        cv.put(BOOKING_BOOKED_BY, bookedBy);
+        cv.put(BOOKING_START_TIME, startTime);
+        cv.put(BOOKING_END_TIME, endTime);
+        cv.put(BOOKING_ATTENDEES, attendees);
+        cv.put(BOOKING_STATUS, status);
+        cv.put(BOOKING_APPROVED_BY, approvedBy);
+
+        int rowsAffected = db.update(TABLE_BOOKINGS, cv, BOOKING_ID + " = ?", new String[]{String.valueOf(amendBookingId)});
+        return rowsAffected > 0;
+    }
     public boolean deleteBooking(int bookingId){
         SQLiteDatabase db = this.getWritableDatabase();
         int rowsDeleted = db.delete(TABLE_BOOKINGS, BOOKING_ID + " = ?", new String[]{String.valueOf(bookingId)});
