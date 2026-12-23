@@ -33,7 +33,7 @@
         android:layout_width="300dp"
         android:layout_height="0dp"
         android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
+        app:layout_constraintBottom_toTopOf="@+id/bookingPreview"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/bookingsSpinner" />
@@ -49,7 +49,7 @@
         app:layout_constraintTop_toBottomOf="@+id/banner" />
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/bookingPreview"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="53dp"
@@ -70,7 +70,7 @@
         app:layout_constraintBottom_toTopOf="@+id/createBookingBTN"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
+        app:layout_constraintTop_toBottomOf="@+id/bookingPreview" />
 
     <Button
         android:id="@+id/createBookingBTN"

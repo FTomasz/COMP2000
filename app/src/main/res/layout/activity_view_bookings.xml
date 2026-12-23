@@ -12,7 +12,7 @@
         android:id="@+id/banner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="18dp"
+        android:layout_marginBottom="31dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -23,64 +23,50 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/employeeSpinner"
+        app:layout_constraintBottom_toTopOf="@+id/bookingsSpinner"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Spinner
-        android:id="@+id/employeeSpinner"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:id="@+id/bookingsSpinner"
+        android:layout_width="369dp"
+        android:layout_height="73dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="13dp"
-        app:layout_constraintBottom_toTopOf="@+id/bookingsSpinner"
+        android:layout_marginBottom="6dp"
+        app:layout_constraintBottom_toTopOf="@+id/bookingPreview"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/banner" />
 
-    <Spinner
-        android:id="@+id/bookingsSpinner"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="38dp"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/employeeSpinner" />
-
     <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="11dp"
-        android:layout_marginBottom="46dp"
-        android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
+        android:id="@+id/bookingPreview"
+        android:layout_width="197dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="25dp"
         android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@+id/cancelBookingBTN"
-        app:layout_constraintEnd_toEndOf="@+id/cancelBookingBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/bookingsSpinner" />
 
     <Button
         android:id="@+id/cancelBookingBTN"
-        android:layout_width="217dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="239dp"
+        android:layout_width="204dp"
+        android:layout_height="60dp"
         android:backgroundTint="#AA0000"
         android:text="Cancel booking"
         app:layout_constraintBottom_toTopOf="@+id/createBookingBTN"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
+        app:layout_constraintTop_toBottomOf="@+id/bookingPreview" />
 
     <Button
         android:id="@+id/createBookingBTN"
-        android:layout_width="242dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="46dp"
+        android:layout_width="236dp"
+        android:layout_height="75dp"
+        android:layout_marginBottom="45dp"
         android:backgroundTint="#4CAF50"
         android:text="Create a new booking"
         app:layout_constraintBottom_toBottomOf="parent"

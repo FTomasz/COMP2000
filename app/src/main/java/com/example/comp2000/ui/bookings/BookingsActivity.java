@@ -3,9 +3,13 @@ package com.example.comp2000.ui.bookings;
 import android.content.Intent;
 import android.os.Bundle;
 
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,8 +18,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
+import com.example.comp2000.data.local.DatabaseManager;
+import com.example.comp2000.model.Booking;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
 public class BookingsActivity extends AppCompatActivity {
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,8 +36,43 @@ public class BookingsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_bookings);
 
+        DatabaseManager db = new DatabaseManager(this);
+        List<Booking> bookings = db.getAllBookings();
+        List<String> bookingTitles = new ArrayList<>();
+        Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
         Button createBookingBTN = findViewById(R.id.createBookingBTN);
         Button cancelBookingBTN = findViewById(R.id.cancelBookingBTN);
+        TextView bookingPreview = findViewById(R.id.bookingPreview);
+        SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.UK);
+
+        for(Booking boo : bookings){
+            String startTime = dateTimeFormat.format(new Date(boo.getStart_time()));
+            bookingTitles.add(boo.getOwner() + "(" + startTime + ")");
+        }
+
+        ArrayAdapter<String> bookingsAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, bookingTitles);
+        bookingsAdapter.setDropDownViewResource(R.layout.spinner_item);
+        bookingSpinner.setAdapter(bookingsAdapter);
+
+        //Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00
+        bookingSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Booking boo = bookings.get(position);
+                bookingPreview.setText("Booking info:" +
+                    "\n\nOwner: " + boo.getOwner() +
+                    "\nStart Time: " + dateTimeFormat.format(new Date(boo.getStart_time())) +
+                    "\nEnd Time: " + dateTimeFormat.format(new Date(boo.getEnd_time())) +
+                    "\nAttendees: " + boo.getAttendees() +
+                    "\nStatus: " + boo.getStatus()
+                );
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                bookingPreview.setText("Please select a booking to view details.");
+            }
+        });
 
         createBookingBTN.setOnClickListener(v -> {
             Intent intent = new Intent(BookingsActivity.this, CreateBookingActivity.class);
@@ -33,27 +81,17 @@ public class BookingsActivity extends AppCompatActivity {
         });
 
         cancelBookingBTN.setOnClickListener(v -> {
-            Intent intent = new Intent(BookingsActivity.this, ConfirmCancellationActivity.class);
-            startActivity(intent);
-            finish();
+            int selectedBookingInt = bookingSpinner.getSelectedItemPosition();
+
+            if (selectedBookingInt != AdapterView.INVALID_POSITION && !bookings.isEmpty()){
+                Booking selectedBooking = bookings.get(selectedBookingInt);
+
+                Intent intent = new Intent(BookingsActivity.this, ConfirmCancellationActivity.class);
+                intent.putExtra("SELECTED_BOOKING", selectedBooking);
+                startActivity(intent);
+                finish();
+            }
         });
-
-
-        Spinner employeeSpinner = findViewById(R.id.employeeSpinner);
-        Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
-
-//        all information in these arrays will be pulled from a live database where the employee has their bookings stored
-        String[] rooms = {"Employee 1", "Employee 2", "Employee 3", "Employee 4"};
-        String[] bookings = {"Booking 1", "Booking 2", "Booking 3", "Booking 4"};
-
-        ArrayAdapter<String> employeeAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, rooms);
-        employeeAdapter.setDropDownViewResource(R.layout.spinner_item);
-        employeeSpinner.setAdapter(employeeAdapter);
-
-        ArrayAdapter<String> bookingsAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, bookings);
-        bookingsAdapter.setDropDownViewResource(R.layout.spinner_item);
-        bookingSpinner.setAdapter(bookingsAdapter);
-
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

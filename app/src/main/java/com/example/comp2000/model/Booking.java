@@ -1,6 +1,9 @@
 package com.example.comp2000.model;
 
-public class Booking {
+import java.io.Serializable;
+
+public class Booking implements Serializable {
+    private int id;
     private int roomId;
     private String owner;
     private String booked_by;
@@ -11,7 +14,8 @@ public class Booking {
     private String status;
     private String approved_by;
 
-    public Booking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, long created_at, String status, String approved_by) {
+    public Booking(int id, int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, long created_at, String status, String approved_by) {
+        this.id = id;
         this.roomId = roomId;
         this.owner = owner;
         this.booked_by = bookedBy;
@@ -94,4 +98,8 @@ public class Booking {
     public void setStart_time(long start_time) {
         this.start_time = start_time;
     }
+
+    public int getId() {return id;}
+
+    public void setId(int id) {this.id = id;}
 }

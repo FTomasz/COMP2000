@@ -113,6 +113,34 @@ public class DatabaseManager extends SQLiteOpenHelper {
         return result != -1;
     }
 
+    public List<Booking> getAllBookings(){
+        List<Booking> bookings = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS, null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                bookings.add(new Booking(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ID)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ROOM_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_OWNER)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_BOOKED_BY)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_START_TIME)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_END_TIME)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ATTENDEES)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_CREATED_AT)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_STATUS)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_APPROVED_BY))
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return bookings;
+    }
+
+    //TODO -Update booking
+    //TODO -Delete booking
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
