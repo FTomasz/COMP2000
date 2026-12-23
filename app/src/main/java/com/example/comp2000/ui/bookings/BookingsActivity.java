@@ -41,6 +41,7 @@ public class BookingsActivity extends AppCompatActivity {
         List<String> bookingTitles = new ArrayList<>();
         Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
         Button createBookingBTN = findViewById(R.id.createBookingBTN);
+        Button amendBookingBTN = findViewById(R.id.amendBooking);
         Button cancelBookingBTN = findViewById(R.id.cancelBookingBTN);
         TextView bookingPreview = findViewById(R.id.bookingPreview);
         SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.UK);
@@ -89,7 +90,6 @@ public class BookingsActivity extends AppCompatActivity {
                 Intent intent = new Intent(BookingsActivity.this, ConfirmCancellationActivity.class);
                 intent.putExtra("SELECTED_BOOKING", selectedBooking);
                 startActivity(intent);
-                finish();
             }
         });
 

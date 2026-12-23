@@ -9,11 +9,10 @@
     tools:context=".ui.bookings.ConfirmCancellationActivity">
 
     <TextView
-        android:id="@+id/bookingDetailsConfirmation2"
-        android:layout_width="199dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="48dp"
-        android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
+        android:id="@+id/bookingPreviewCancellation"
+        android:layout_width="240dp"
+        android:layout_height="244dp"
+        android:layout_marginBottom="23dp"
         android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@+id/confirmCancellationBTN"
         app:layout_constraintEnd_toEndOf="parent"
@@ -21,10 +20,23 @@
         app:layout_constraintTop_toBottomOf="@+id/confirmCancelBanner" />
 
     <Button
+        android:id="@+id/confirmCancellationBTN"
+        android:layout_width="264dp"
+        android:layout_height="85dp"
+        android:layout_marginBottom="13dp"
+        android:backgroundTint="#AA0000"
+        android:text="Yes, I would like to cancel this booking"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/goBackBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bookingPreviewCancellation" />
+
+    <Button
         android:id="@+id/goBackBTN"
-        android:layout_width="140dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="338dp"
+        android:layout_width="152dp"
+        android:layout_height="58dp"
+        android:layout_marginBottom="117dp"
         android:backgroundTint="#4CAF50"
         android:text="Go back"
         android:textSize="16sp"
@@ -33,25 +45,11 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/confirmCancellationBTN" />
 
-    <Button
-        android:id="@+id/confirmCancellationBTN"
-        android:layout_width="256dp"
-        android:layout_height="98dp"
-        android:layout_marginBottom="12dp"
-        android:backgroundTint="#AA0000"
-        android:text="Yes, I would like to cancel this booking"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/goBackBTN"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bookingDetailsConfirmation2" />
-
     <TextView
         android:id="@+id/confirmCancelBanner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="1dp"
-        android:layout_marginBottom="39dp"
+        android:layout_marginBottom="24dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -62,7 +60,7 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/bookingDetailsConfirmation2"
+        app:layout_constraintBottom_toTopOf="@+id/bookingPreviewCancellation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

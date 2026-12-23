@@ -141,6 +141,12 @@ public class DatabaseManager extends SQLiteOpenHelper {
     //TODO -Update booking
     //TODO -Delete booking
 
+    public boolean deleteBooking(int bookingId){
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rowsDeleted = db.delete(TABLE_BOOKINGS, BOOKING_ID + " = ?", new String[]{String.valueOf(bookingId)});
+        return rowsDeleted > 0;
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);

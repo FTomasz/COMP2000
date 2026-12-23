@@ -23,13 +23,13 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/bookingDetailsConfirmation2"
+        app:layout_constraintBottom_toTopOf="@+id/bookingPreviewCancellation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/bookingDetailsConfirmation2"
+        android:id="@+id/bookingPreviewCancellation"
         android:layout_width="233dp"
         android:layout_height="90dp"
         android:text="Booking info:\nMeeting room: Meeting room 1\nDate: 23/03/27\nTime: 16:00"
@@ -49,7 +49,7 @@
         app:layout_constraintBottom_toTopOf="@+id/goBackBTN"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bookingDetailsConfirmation2" />
+        app:layout_constraintTop_toBottomOf="@+id/bookingPreviewCancellation" />
 
     <Button
         android:id="@+id/goBackBTN"
