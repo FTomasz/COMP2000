@@ -95,6 +95,23 @@ public class DatabaseManager extends SQLiteOpenHelper {
         cv.put(ROOM_CAPACITY, capacity);
         db.insert(TABLE_ROOMS, null, cv);
     }
+    public boolean insertBooking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+
+        cv.put(BOOKING_ROOM_ID, roomId);
+        cv.put(BOOKING_OWNER, owner);
+        cv.put(BOOKING_BOOKED_BY, bookedBy);
+        cv.put(BOOKING_START_TIME, startTime);
+        cv.put(BOOKING_END_TIME, endTime);
+        cv.put(BOOKING_ATTENDEES, attendees);
+        cv.put(BOOKING_CREATED_AT, System.currentTimeMillis());
+        cv.put(BOOKING_STATUS, status);
+        cv.put(BOOKING_APPROVED_BY, approvedBy);
+
+        long result = db.insert(TABLE_BOOKINGS, null, cv);
+        return result != -1;
+    }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
@@ -124,4 +141,5 @@ public class DatabaseManager extends SQLiteOpenHelper {
         cursor.close();
         return rooms;
     }
+
 }
