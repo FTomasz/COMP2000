@@ -7,7 +7,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -36,8 +35,16 @@ public class BookingsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_bookings);
 
-        DatabaseManager db = new DatabaseManager(this);
-        List<Booking> bookings = db.getAllBookings();
+
+        List<Booking> bookings;
+        try (DatabaseManager db = new DatabaseManager(this)){
+            bookings = db.getAllBookings();
+        }
+
+
+
+
+
         List<String> bookingTitles = new ArrayList<>();
         Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
         Button createBookingBTN = findViewById(R.id.createBookingBTN);
@@ -60,25 +67,26 @@ public class BookingsActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 Booking boo = bookings.get(position);
-                bookingPreview.setText("Booking info:" +
-                    "\n\nOwner: " + boo.getOwner() +
-                    "\nStart Time: " + dateTimeFormat.format(new Date(boo.getStart_time())) +
-                    "\nEnd Time: " + dateTimeFormat.format(new Date(boo.getEnd_time())) +
-                    "\nAttendees: " + boo.getAttendees() +
-                    "\nStatus: " + boo.getStatus()
-                );
+                String bookingPreviewText = "Booking info:" +
+                        "\n\nOwner: " + boo.getOwner() +
+                        "\nStart Time: " + dateTimeFormat.format(new Date(boo.getStart_time())) +
+                        "\nEnd Time: " + dateTimeFormat.format(new Date(boo.getEnd_time())) +
+                        "\nAttendees: " + boo.getAttendees() +
+                        "\nStatus: " + boo.getStatus();
+
+                bookingPreview.setText(bookingPreviewText);
             }
 
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
-                bookingPreview.setText("Please select a booking to view details.");
+                String bookingPreviewText = "Please select a booking to view details.";
+                bookingPreview.setText(bookingPreviewText);
             }
         });
 
         createBookingBTN.setOnClickListener(v -> {
             Intent intent = new Intent(BookingsActivity.this, CreateBookingActivity.class);
             startActivity(intent);
-            finish();
         });
 
         amendBookingBTN.setOnClickListener(v -> {
@@ -87,6 +95,7 @@ public class BookingsActivity extends AppCompatActivity {
 
             Intent intent = new Intent(BookingsActivity.this, CreateBookingActivity.class);
             intent.putExtra("AMEND_BOOKING", selectedBooking);
+            startActivity(intent);
         });
 
         cancelBookingBTN.setOnClickListener(v -> {

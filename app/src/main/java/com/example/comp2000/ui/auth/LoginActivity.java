@@ -14,7 +14,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
 import com.example.comp2000.data.session.SessionManager;
-import com.example.comp2000.model.Employee;
 import com.example.comp2000.model.EmployeeService;
 import com.example.comp2000.ui.home.HomeActivity;
 
@@ -52,9 +51,7 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             loginButton.setEnabled(false);
-
             //check username and password against the API
-
             EmployeeService.getEmployeeByUsername(this, username, employee -> {
                 loginButton.setEnabled(true);
 
