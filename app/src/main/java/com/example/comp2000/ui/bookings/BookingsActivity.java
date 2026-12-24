@@ -35,15 +35,10 @@ public class BookingsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_bookings);
 
-
         List<Booking> bookings;
         try (DatabaseManager db = new DatabaseManager(this)){
             bookings = db.getAllBookings();
         }
-
-
-
-
 
         List<String> bookingTitles = new ArrayList<>();
         Spinner bookingSpinner = findViewById(R.id.bookingsSpinner);
