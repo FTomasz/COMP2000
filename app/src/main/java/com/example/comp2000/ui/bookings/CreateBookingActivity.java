@@ -4,7 +4,7 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.se.omapi.Session;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -19,13 +19,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
-import com.example.comp2000.data.local.DatabaseManager;
 import com.example.comp2000.model.Booking;
 import com.example.comp2000.model.Employee;
-import com.example.comp2000.model.EmployeeService;
+import com.example.comp2000.data.api.EmployeeService;
 import com.example.comp2000.model.Room;
 import com.example.comp2000.data.session.SessionManager;
+import com.example.comp2000.repository.BookingRepository;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -53,23 +54,18 @@ public class CreateBookingActivity extends AppCompatActivity {
         Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
         Spinner employeeListSpinner = findViewById(R.id.employeeListSpinner);
 
-        DatabaseManager db = new DatabaseManager(this);
-
-        rooms = db.getAllRooms();
-        List<String> roomNames = new ArrayList<>();
-
         Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
         Employee currentUser = SessionManager.getCurrentUser(this);
-
         TextView banner = findViewById(R.id.newBookingBanner);
 
-        for(Room room : rooms){
-            roomNames.add(room.getName() + " (" + room.getType() + " [" + room.getCapacity() + "])");
+        boolean isManager = currentUser != null && "manager".equalsIgnoreCase(currentUser.getUsertype());
+        String userRole = currentUser != null ? currentUser.getUsertype() : "employee";
+
+        if(!isManager) {
+            employeeListSpinner.setVisibility(View.GONE);
         }
 
-        ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, roomNames);
-        roomAdapter.setDropDownViewResource(R.layout.spinner_item);
-        selectRoomSpinner.setAdapter(roomAdapter);
+        loadRoomsForSelection(userRole, 0L, 0L, selectRoomSpinner);
 
         if(getIntent().hasExtra("AMEND_BOOKING")){
             amendBooking = (Booking) getIntent().getSerializableExtra("AMEND_BOOKING");
@@ -95,8 +91,8 @@ public class CreateBookingActivity extends AppCompatActivity {
         }
 
         //LISTENERS
-        selectStartTime.setOnClickListener(v -> showTimePicker(selectStartTime));
-        selectEndTime.setOnClickListener(v -> showTimePicker(selectEndTime));
+        selectStartTime.setOnClickListener(v -> showTimePicker(selectStartTime, () -> refreshRoomsIfReady(userRole, selectDate, selectStartTime, selectEndTime, selectRoomSpinner)));
+        selectEndTime.setOnClickListener(v -> showTimePicker(selectEndTime, () -> refreshRoomsIfReady(userRole, selectDate, selectStartTime, selectEndTime, selectRoomSpinner)));
 
         selectDate.setOnClickListener(v -> {
             Calendar calendar = Calendar.getInstance();
@@ -106,6 +102,7 @@ public class CreateBookingActivity extends AppCompatActivity {
                         String formattedDate = String.format(Locale.UK, "%02d/%02d/%04d",
                                 dayOfMonth, month + 1, year);
                         selectDate.setText(formattedDate);
+                        refreshRoomsIfReady(userRole, selectDate, selectStartTime, selectEndTime, selectRoomSpinner);
                     },
                     calendar.get(Calendar.YEAR),
                     calendar.get(Calendar.MONTH),
@@ -160,12 +157,26 @@ public class CreateBookingActivity extends AppCompatActivity {
                 return;
             }
 
+            if (rooms.isEmpty()) {
+                Toast.makeText(this, "No rooms are available for the selected date and time!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             Room selectedRoom = rooms.get(selectRoomSpinner.getSelectedItemPosition());
+            String bookedForId;
+            String bookedForName;
 
-            Employee selectedEmployee = employeeList.get(employeeListSpinner.getSelectedItemPosition());
-            String bookedForId = selectedEmployee.getId();
-            String bookedForName = selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname();
-
+            if (isManager && !employeeList.isEmpty()) {
+                Employee selectedEmployee = employeeList.get(employeeListSpinner.getSelectedItemPosition());
+                bookedForId = currentUser.getId();
+                bookedForName = currentUser.getFirstname() + " " + currentUser.getLastname();
+            } else if (currentUser != null) {
+                bookedForId = currentUser.getId();
+                bookedForName = currentUser.getFirstname() + " " + currentUser.getLastname();
+            } else {
+                Toast.makeText(this, "Session has expired, please login again!", Toast.LENGTH_SHORT).show();
+                return;
+            }
 
             Intent intent = new Intent(CreateBookingActivity.this, ConfirmBookingActivity.class);
 
@@ -192,18 +203,73 @@ public class CreateBookingActivity extends AppCompatActivity {
         });
     }
 
-    private void showTimePicker(EditText edittext) {
+    private void showTimePicker(EditText edittext, Runnable onTimeSelected) {
         Calendar calendar = Calendar.getInstance();
         TimePickerDialog timePickerDialog = new TimePickerDialog(
                 this,
                 (view, hourOfDay, minute) -> {
                     String formattedTime = String.format(Locale.UK, "%02d:%02d", hourOfDay, minute);
                     edittext.setText(formattedTime);
+                    if (onTimeSelected != null) onTimeSelected.run();
                 },
                 calendar.get(Calendar.HOUR_OF_DAY),
                 calendar.get(Calendar.MINUTE),
                 true
                 );
         timePickerDialog.show();
+    }
+
+    private void refreshRoomsIfReady(String userRole, EditText dateEt, EditText startEt, EditText endEt, Spinner roomSpinner) {
+        String date = dateEt.getText().toString().trim();
+        String start = startEt.getText().toString().trim();
+        String end = endEt.getText().toString().trim();
+
+        if (!date.isEmpty() && !start.isEmpty() && !end.isEmpty() && end.compareTo(start) > 0){
+            long startTimestamp = toTimestamp(date, start);
+            long endTimestamp = toTimestamp(date, end);
+            loadRoomsForSelection(userRole, startTimestamp, endTimestamp, roomSpinner);
+        }
+    }
+
+    private void loadRoomsForSelection(String userRole, long startTimestamp, long endTimestamp, Spinner roomSpinner){
+        String effectiveRole = (startTimestamp == 0L || endTimestamp == 0L) ? "manager" : userRole;
+
+        BookingRepository.getInstance(this).getRooms(effectiveRole, startTimestamp, endTimestamp, new BookingRepository.Callback<List<Room>>() {
+            @Override
+            public void onSuccess(List<Room> result) {
+                rooms = result;
+                List<String> roomNames = new ArrayList<>();
+                for (Room room : rooms) {
+                    roomNames.add(room.getType()+ " " + room.getName() + " (" + room.getCapacity() + ")");
+                }
+
+                ArrayAdapter<String> roomAdapter = new ArrayAdapter<>(CreateBookingActivity.this, R.layout.spinner_item, roomNames);
+                roomAdapter.setDropDownViewResource(R.layout.spinner_item);
+                roomSpinner.setAdapter(roomAdapter);
+
+                if (amendBooking != null){
+                    for (int i = 0; i < rooms.size(); i++) {
+                        if(rooms.get(i).getId() == amendBooking.getRoomId()) {
+                            roomSpinner.setSelection(i);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(CreateBookingActivity.this, error, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+    private long toTimestamp(String date, String time) {
+        try {
+            SimpleDateFormat temp = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.UK);
+            Date parsedDate = temp.parse(date + " " + time);
+            return parsedDate != null ? parsedDate.getTime() : 0L;
+        } catch (ParseException e) {
+            return 0L;
+        }
     }
 }

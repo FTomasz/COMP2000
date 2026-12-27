@@ -1,4 +1,4 @@
-package com.example.comp2000.model;
+package com.example.comp2000.data.api;
 
 import android.content.Context;
 import android.util.Log;
@@ -7,6 +7,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.comp2000.model.Employee;
 import com.google.gson.Gson; //allows to convert the entire json response to java objects
 import com.google.gson.reflect.TypeToken;
 
@@ -88,4 +89,46 @@ public class EmployeeService {
         requestQueue.add(request);
     }
 
+    public interface ActionCallback {
+        void onResult(boolean success, String message);
+    }
+
+    public static void createEmployee(Context context, Employee employee, ActionCallback callback) {
+        initQueue(context);
+        String url = BASE_URL + "create_user" + STUDENT_ID;
+
+        try {
+            JSONObject body = new JSONObject(gson.toJson(employee));
+            JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, body, response -> callback.onResult(true, "User created"),
+                    error -> {Log.e("EmployeeError", "Error creating employee: " + error.getMessage()); callback.onResult(false, "Failed to create user");}
+                    );
+            requestQueue.add(request);
+        } catch (JSONException e) {
+            callback.onResult(false, "JSON Error: " + e.getMessage());
+        }
+    }
+
+    public static void updateEmployee(Context context, String username, Employee employee, ActionCallback callback){
+        initQueue(context);
+        String url = BASE_URL + "update_user" + STUDENT_ID + "/" + username;
+        try{
+            JSONObject body = new JSONObject(gson.toJson(employee));
+            JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, url, body, response -> callback.onResult(true, "User updated"),
+                    error -> {Log.e("EmployeeError", "Error updating employee: " + error.getMessage());
+                                        callback.onResult(false, "Failed to update user");}
+            );
+            requestQueue.add(request);
+        } catch (JSONException e) {
+            callback.onResult(false, "JSON error: " + e.getMessage());
+        }
+    }
+
+    public static void deleteEmployee(Context context, String username, ActionCallback callback){
+        initQueue(context);
+        String url = BASE_URL + "delete_user" + STUDENT_ID + "/" + username;
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.DELETE, url, null, response -> callback.onResult(true, "User deleted"),
+                error -> {Log.e("EmployeeError", "Error deleting employee: " + error.getMessage()); callback.onResult(false, "Failed to delete user");}
+        );
+        requestQueue.add(request);
+    }
 }

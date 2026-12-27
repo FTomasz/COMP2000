@@ -8,6 +8,19 @@
     android:background="#A0DCE6"
     tools:context=".ui.home.HomeActivity">
 
+    <Button
+        android:id="@+id/logout"
+        android:layout_width="199dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#E05353"
+        android:text="Logout"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewRoomsBTN" />
+
     <TextView
         android:id="@+id/welcomeBanner"
         android:layout_width="0dp"
@@ -32,7 +45,7 @@
     <Button
         android:id="@+id/viewBookingsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
+        android:layout_height="0dp"
         android:layout_marginBottom="10dp"
         android:text="Bookings"
         android:textSize="24sp"
@@ -44,11 +57,11 @@
     <Button
         android:id="@+id/viewRoomsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="101dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="28dp"
         android:text="Rooms"
         android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/logout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/viewRequestsBTN" />
@@ -56,7 +69,7 @@
     <Button
         android:id="@+id/viewRequestsBTN"
         android:layout_width="203dp"
-        android:layout_height="60dp"
+        android:layout_height="0dp"
         android:layout_marginBottom="9dp"
         android:text="Requests"
         android:textSize="24sp"

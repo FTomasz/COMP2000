@@ -2,7 +2,7 @@ package com.example.comp2000.ui.home;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.se.omapi.Session;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.comp2000.R;
 import com.example.comp2000.data.session.SessionManager;
 import com.example.comp2000.model.Employee;
+import com.example.comp2000.ui.auth.LoginActivity;
 import com.example.comp2000.ui.bookings.BookingsActivity;
 import com.example.comp2000.ui.requests.RequestsActivity;
 import com.example.comp2000.ui.rooms.RoomsActivity;
@@ -30,35 +31,45 @@ public class HomeActivity extends AppCompatActivity {
         Button viewBookingsBTN = findViewById(R.id.viewBookingsBTN);
         Button viewRequestsBTN = findViewById(R.id.viewRequestsBTN);
         Button viewRoomsBTN = findViewById(R.id.viewRoomsBTN);
-
+        Button logoutBTN = findViewById(R.id.logout);
         TextView welcomeBanner = findViewById(R.id.welcomeBanner);
 
         Employee currentUser = SessionManager.getCurrentUser(this);
 
-        if(currentUser != null) {
-            String firstname = currentUser.getFirstname();
-            String lastname = currentUser.getLastname();
-//            String usertype = currentUser.getUsertype();
-
-            String welcomeString = "Welcome " + firstname + " " + lastname;
-            welcomeBanner.setText(welcomeString);
+        if(currentUser == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
         }
+
+        boolean isManager = "manager".equalsIgnoreCase(currentUser.getUsertype());
+        welcomeBanner.setText("Welcome " + currentUser.getFirstname() + " " + currentUser.getLastname());
+
+        if (!isManager){
+            viewRequestsBTN.setVisibility(View.GONE);
+        }
+
 
 
         viewBookingsBTN.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, BookingsActivity.class);
             startActivity(intent);
-            finish();
         });
 
         viewRequestsBTN.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, RequestsActivity.class);
             startActivity(intent);
-            finish();
         });
 
         viewRoomsBTN.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, RoomsActivity.class);
+            startActivity(intent);
+        });
+
+        logoutBTN.setOnClickListener(v -> {
+            SessionManager.logout(HomeActivity.this);
+            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
             finish();
         });

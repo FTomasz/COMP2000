@@ -14,8 +14,10 @@ import java.util.List;
 
 public class DatabaseManager extends SQLiteOpenHelper {
 
+    private static volatile DatabaseManager instance;
+
     private static final String DATABASE_NAME = "office_booking_system.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     //ROOMS
     //Room(int id, String name, int capacity, String type)
@@ -39,7 +41,18 @@ public class DatabaseManager extends SQLiteOpenHelper {
     private static final String BOOKING_STATUS = "status";
     private static final String BOOKING_APPROVED_BY = "approved_by";
 
-    public DatabaseManager(Context context) {
+    public static DatabaseManager getInstance(Context context) {
+        if (instance == null) {
+            synchronized (DatabaseManager.class) {
+                if (instance == null) {
+                    instance = new DatabaseManager(context.getApplicationContext());
+                }
+            }
+        }
+        return instance;
+    }
+
+    private DatabaseManager(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
@@ -80,21 +93,14 @@ public class DatabaseManager extends SQLiteOpenHelper {
         addDefaultRooms(db);
     }
 
-    public void addDefaultRooms(SQLiteDatabase db){
-        insertRoom(db, "Room 100", "Seminar", 150);
-        insertRoom(db, "Room 101", "Seminar", 120);
-        insertRoom(db, "Room 102", "Meeting", 20);
-        insertRoom(db, "Room 103", "Meeting", 15);
-        insertRoom(db, "Room 104", "Meeting", 15);
-        insertRoom(db, "Room 105", "Meeting", 10);
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ROOMS);
+        onCreate(db);
     }
-    public void insertRoom(SQLiteDatabase db, String name, String type, int capacity){
-        ContentValues cv = new ContentValues();
-        cv.put(ROOM_NAME, name);
-        cv.put(ROOM_TYPE, type);
-        cv.put(ROOM_CAPACITY, capacity);
-        db.insert(TABLE_ROOMS, null, cv);
-    }
+
+    //BOOKING METHODS
     public boolean insertBooking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy){
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
@@ -138,6 +144,48 @@ public class DatabaseManager extends SQLiteOpenHelper {
         return bookings;
     }
 
+    public boolean overlappingBooking(int roomId, long newStart, long newEnd, int excludeBookingId){
+        SQLiteDatabase db = this.getReadableDatabase();
+        String query = "SELECT COUNT(*) FROM " + TABLE_BOOKINGS + " WHERE " + BOOKING_ROOM_ID + " = ?" +
+                " AND " + BOOKING_ID + " != ?" +
+                " AND " + BOOKING_STATUS + " != 'CANCELLED'" +
+                " AND " + BOOKING_START_TIME + " < ?" +
+                " AND " + BOOKING_END_TIME + " > ?";
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(roomId), String.valueOf(excludeBookingId), String.valueOf(newEnd), String.valueOf(newStart)});
+
+        boolean overlaps = false;
+        if (cursor.moveToFirst()) {
+            overlaps = cursor.getInt(0) > 0;
+        }
+        cursor.close();
+        return overlaps;
+    }
+
+    public List<Booking> getBookingsByUser(String username){
+        List<Booking> bookings = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        //if the user is related to the booking then show it to them
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS + " WHERE " + BOOKING_OWNER + " = ? OR " + BOOKING_BOOKED_BY + " = ?", new String[]{username, username});
+        if(cursor.moveToFirst()){
+            do{
+                bookings.add(new Booking(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ID)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ROOM_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_OWNER)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_BOOKED_BY)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_START_TIME)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_END_TIME)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(BOOKING_ATTENDEES)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(BOOKING_CREATED_AT)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_STATUS)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(BOOKING_APPROVED_BY))
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return bookings;
+    }
+
     public boolean amendBooking(int amendBookingId, int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
@@ -160,14 +208,35 @@ public class DatabaseManager extends SQLiteOpenHelper {
         return rowsDeleted > 0;
     }
 
-    @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ROOMS);
-        onCreate(db);
+    //update booking status
+    public boolean updateBookingStatus(int bookingId, String status, String approvedBy){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(BOOKING_STATUS, status);
+        cv.put(BOOKING_APPROVED_BY, approvedBy);
+
+        int rowsAffected = db.update(TABLE_BOOKINGS, cv, BOOKING_ID + " = ?", new String[]{String.valueOf(bookingId)});
+        return rowsAffected > 0;
     }
 
+
     //ROOMS METHODS
+     public void addDefaultRooms(SQLiteDatabase db){
+            insertRoom(db, "Room 100", "Seminar", 150);
+            insertRoom(db, "Room 101", "Seminar", 120);
+            insertRoom(db, "Room 102", "Meeting", 20);
+            insertRoom(db, "Room 103", "Meeting", 15);
+            insertRoom(db, "Room 104", "Meeting", 15);
+            insertRoom(db, "Room 105", "Meeting", 10);
+            insertRoom(db, "Room 106","Meeting", 10);
+        }
+        public void insertRoom(SQLiteDatabase db, String name, String type, int capacity){
+            ContentValues cv = new ContentValues();
+            cv.put(ROOM_NAME, name);
+            cv.put(ROOM_TYPE, type);
+            cv.put(ROOM_CAPACITY, capacity);
+            db.insert(TABLE_ROOMS, null, cv);
+        }
     public List<Room> getAllRooms() {
         String query = "SELECT * FROM " + TABLE_ROOMS;
         String[] args = null;
@@ -187,6 +256,16 @@ public class DatabaseManager extends SQLiteOpenHelper {
         }
         cursor.close();
         return rooms;
+    }
+
+    public List<Room> getAvailableRooms(long startTime, long endTime) {
+        List<Room> availableRooms = new ArrayList<>();
+        for (Room room : getAllRooms()) {
+            if (!overlappingBooking(room.getId(), startTime, endTime, -1)){
+                availableRooms.add(room);
+            }
+        }
+        return availableRooms;
     }
 
 }

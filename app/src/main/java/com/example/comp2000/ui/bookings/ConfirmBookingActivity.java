@@ -13,9 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
-import com.example.comp2000.data.local.DatabaseManager;
 import com.example.comp2000.data.session.SessionManager;
 import com.example.comp2000.model.Employee;
+import com.example.comp2000.repository.BookingRepository;
 import com.example.comp2000.ui.home.HomeActivity;
 
 import java.text.ParseException;
@@ -34,10 +34,6 @@ public class ConfirmBookingActivity extends AppCompatActivity {
 
         Button confirmBookingBTN = findViewById(R.id.confirmBookingBTN);
         Button amendBookingBTN = findViewById(R.id.amendBookingBTN);
-
-
-        //TODO-update bookingDetailsConfirmation with actual data from CreateBookingActivity
-
         TextView bookingDetails = findViewById(R.id.bookingDetailsConfirmation);
 
         Intent incomingIntent = getIntent();
@@ -62,7 +58,6 @@ public class ConfirmBookingActivity extends AppCompatActivity {
 
         confirmBookingBTN.setOnClickListener(v -> {
             //insertBooking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy){
-            DatabaseManager db = new DatabaseManager(ConfirmBookingActivity.this);
             Employee currentUser = SessionManager.getCurrentUser(ConfirmBookingActivity.this);
 
             if(currentUser == null) {
@@ -76,29 +71,28 @@ public class ConfirmBookingActivity extends AppCompatActivity {
             //check if user is a manager, if they are then their booking is already approved by themselves, if not then the status needs to be set to pending
             boolean isManager = "manager".equalsIgnoreCase(currentUser.getUsertype());
 
-            String status = isManager ? "CONFIRMED" : "PENDING";
-            String approvedBy = isManager ? currentUser.getUsername() : null;
-            String bookedBy = currentUser.getUsername();
+            confirmBookingBTN.setEnabled(false);
 
-            boolean isSaved;
-            if (amendBookingId != -1){
-                isSaved = db.amendBooking(amendBookingId, roomId, bookedForName, bookedBy, startTimestamp, endTimestamp, roomCapacity, status, approvedBy);
-            } else {
-                isSaved = db.insertBooking(roomId, bookedForName, bookedBy, startTimestamp, endTimestamp, roomCapacity, status, approvedBy);
-            }
+            BookingRepository.getInstance(this).saveBooking(amendBookingId, roomId, bookedForName, currentUser.getUsername(), currentUser.getUsertype(), startTimestamp, endTimestamp, roomCapacity,
+                    new BookingRepository.Callback<Boolean>() {
+                        @Override
+                        public void onSuccess(Boolean result) {
+                            confirmBookingBTN.setEnabled(true);
+                            String toastMessage = isManager ? "Booking confirmed!" : "Booking request submitted!";
+                            Toast.makeText(ConfirmBookingActivity.this, toastMessage, Toast.LENGTH_SHORT).show();
 
-            if (isSaved) {
-                String toastMessage = isManager ? "Booking confirmed!" : "Booking request submitted successfully";
-                Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(ConfirmBookingActivity.this, HomeActivity.class);
+                            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                            startActivity(intent);
+                            finish();
+                        }
 
-
-                Intent intent = new Intent(ConfirmBookingActivity.this, HomeActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
-                finish();
-            } else {
-                Toast.makeText(this, "Booking failed to save!", Toast.LENGTH_SHORT).show();
-            }
+                        @Override
+                        public void onError(String error) {
+                            confirmBookingBTN.setEnabled(true);
+                            Toast.makeText(ConfirmBookingActivity.this, error, Toast.LENGTH_SHORT).show();
+                        }
+                    });
 
         });
 

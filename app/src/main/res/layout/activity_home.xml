@@ -43,6 +43,7 @@
         android:id="@+id/viewRequestsBTN"
         android:layout_width="203dp"
         android:layout_height="0dp"
+        android:layout_marginBottom="1dp"
         android:text="Requests"
         android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/viewRoomsBTN"
@@ -54,12 +55,25 @@
         android:id="@+id/viewRoomsBTN"
         android:layout_width="203dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="406dp"
+        android:layout_marginBottom="246dp"
         android:text="Rooms"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@+id/logout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewRequestsBTN" />
+
+    <Button
+        android:id="@+id/logout"
+        android:layout_width="203dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="99dp"
+        android:backgroundTint="#E05353"
+        android:text="Logout"
         android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/viewRequestsBTN" />
+        app:layout_constraintTop_toBottomOf="@+id/viewRoomsBTN" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

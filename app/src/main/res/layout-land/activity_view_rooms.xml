@@ -10,10 +10,8 @@
 
     <TextView
         android:id="@+id/roomsBanner"
-        android:layout_width="0dp"
+        android:layout_width="731dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="7dp"
         android:background="#409BB3"
         android:gravity="center_vertical"
         android:minHeight="56dp"
@@ -23,42 +21,29 @@
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/roomSpinner"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:textStyle="bold" />
 
-    <Spinner
-        android:id="@+id/roomSpinner"
-        android:layout_width="200dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@+id/roomInfo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/roomsBanner" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/roomsRecyclerView"
+        android:layout_width="402dp"
+        android:layout_height="64dp"
+        tools:layout_editor_absoluteX="169dp"
+        tools:layout_editor_absoluteY="79dp" />
 
     <TextView
         android:id="@+id/roomInfo"
-        android:layout_width="200dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="69dp"
+        android:layout_width="194dp"
+        android:layout_height="153dp"
         android:textAlignment="center"
-        app:layout_constraintBottom_toTopOf="@+id/createRoomBTN"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/roomSpinner" />
+        tools:layout_editor_absoluteX="273dp"
+        tools:layout_editor_absoluteY="152dp" />
 
     <Button
         android:id="@+id/createRoomBTN"
-        android:layout_width="200dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="83dp"
-        android:text="Create a new room"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/roomInfo" />
+        android:layout_width="226dp"
+        android:layout_height="43dp"
+        android:text="Create new room"
+        tools:layout_editor_absoluteX="252dp"
+        tools:layout_editor_absoluteY="321dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

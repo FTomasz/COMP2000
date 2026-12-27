@@ -23,17 +23,17 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/bookingsSpinner"
+        app:layout_constraintBottom_toTopOf="@+id/bookingsRecyclerView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Spinner
-        android:id="@+id/bookingsSpinner"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/bookingsRecyclerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="21dp"
-        android:layout_marginEnd="21dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="6dp"
         app:layout_constraintBottom_toTopOf="@+id/bookingPreview"
         app:layout_constraintEnd_toEndOf="parent"
@@ -43,31 +43,29 @@
     <TextView
         android:id="@+id/bookingPreview"
         android:layout_width="220dp"
-        android:layout_height="276dp"
-        android:layout_marginBottom="36dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="37dp"
         android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@+id/amendBooking"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bookingsSpinner" />
+        app:layout_constraintTop_toBottomOf="@+id/bookingsRecyclerView" />
 
     <Button
         android:id="@+id/cancelBookingBTN"
-        android:layout_width="223dp"
-        android:layout_height="67dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_width="238dp"
+        android:layout_height="49dp"
         android:backgroundTint="#AA0000"
         android:text="Cancel booking"
         app:layout_constraintBottom_toTopOf="@+id/createBookingBTN"
-        app:layout_constraintEnd_toEndOf="@+id/createBookingBTN"
-        app:layout_constraintStart_toStartOf="@+id/createBookingBTN"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/amendBooking" />
 
     <Button
         android:id="@+id/amendBooking"
-        android:layout_width="226dp"
-        android:layout_height="58dp"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
         android:backgroundTint="#A66302"
         android:text="Amend booking"
         app:layout_constraintBottom_toTopOf="@+id/cancelBookingBTN"
@@ -77,9 +75,11 @@
 
     <Button
         android:id="@+id/createBookingBTN"
-        android:layout_width="257dp"
-        android:layout_height="63dp"
-        android:layout_marginBottom="45dp"
+        android:layout_width="268dp"
+        android:layout_height="51dp"
+        android:layout_marginStart="77dp"
+        android:layout_marginEnd="77dp"
+        android:layout_marginBottom="44dp"
         android:backgroundTint="#4CAF50"
         android:text="Create a new booking"
         app:layout_constraintBottom_toBottomOf="parent"

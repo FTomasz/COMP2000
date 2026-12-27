@@ -1,4 +1,4 @@
-package com.example.comp2000.model;
+package com.example.comp2000.data.api;
 
 public final class ApiConfig {
     private ApiConfig() {}

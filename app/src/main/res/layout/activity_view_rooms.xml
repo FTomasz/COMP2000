@@ -23,18 +23,18 @@
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/roomSpinner"
+        app:layout_constraintBottom_toTopOf="@+id/roomsRecyclerView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Spinner
-        android:id="@+id/roomSpinner"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/roomsRecyclerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="57dp"
         android:layout_marginEnd="57dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="18dp"
         app:layout_constraintBottom_toTopOf="@+id/roomInfo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -44,17 +44,17 @@
         android:id="@+id/roomInfo"
         android:layout_width="134dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="282dp"
+        android:layout_marginBottom="103dp"
         android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@+id/createRoomBTN"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/roomSpinner" />
+        app:layout_constraintTop_toBottomOf="@+id/roomsRecyclerView" />
 
     <Button
         android:id="@+id/createRoomBTN"
         android:layout_width="225dp"
-        android:layout_height="0dp"
+        android:layout_height="59dp"
         android:layout_marginBottom="178dp"
         android:text="Create new room"
         app:layout_constraintBottom_toBottomOf="parent"
