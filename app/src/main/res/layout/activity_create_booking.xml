@@ -9,171 +9,172 @@
     tools:context=".ui.bookings.CreateBookingActivity">
 
 
-    <Spinner
-        android:id="@+id/roomListSpinner"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="1dp"
-        app:layout_constraintBottom_toTopOf="@+id/selectDate"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/selectRoomLabel"
-        app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
-
-    <Spinner
-        android:id="@+id/employeeListSpinner"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="160dp"
-        app:layout_constraintBottom_toTopOf="@+id/submitBookingBTN"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/selectUserLabel"
-        app:layout_constraintTop_toBottomOf="@+id/selectEndTimeLabel" />
-
-    <TextView
-        android:id="@+id/newBookingBanner"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="1dp"
-        android:layout_marginBottom="8dp"
-        android:background="#409BB3"
-        android:gravity="center_vertical"
-        android:minHeight="56dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:text="Create new booking"
-        android:textAlignment="center"
-        android:textColor="#FFFFFF"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/selectRoomLabel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/submitBookingBTN"
-        android:layout_width="199dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="200dp"
-        android:text="Submit booking"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/employeeListSpinner" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <TextView
-        android:id="@+id/dateLabel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="27dp"
-        android:layout_marginBottom="18dp"
-        android:text="Select Date:"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/selectStartTimeLabel"
-        app:layout_constraintEnd_toStartOf="@+id/selectDate"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/selectRoomLabel" />
+        <Button
+            android:id="@+id/submitBookingBTN"
+            android:layout_width="180dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="109dp"
+            android:layout_marginTop="400dp"
+            android:layout_marginEnd="109dp"
+            android:text="Submit booking"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
 
-    <TextView
-        android:id="@+id/selectUserLabel"
-        android:layout_width="0dp"
-        android:layout_height="33dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="23dp"
-        android:layout_marginEnd="28dp"
-        android:text="Select Employee:"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toStartOf="@+id/employeeListSpinner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/selectEndTimeLabel" />
+        <TextView
+            android:id="@+id/selectEndTimeLabel"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="15dp"
+            android:text="End Time:"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@+id/selectEndTime"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectStartTimeLabel" />
 
-    <TextView
-        android:id="@+id/selectRoomLabel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="25dp"
-        android:layout_marginEnd="14dp"
-        android:text="Select Room:"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/dateLabel"
-        app:layout_constraintEnd_toStartOf="@+id/roomListSpinner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
+        <TextView
+            android:id="@+id/dateLabel"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="15dp"
+            android:text="Select Date:"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@+id/selectDate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectRoomLabel" />
 
-    <TextView
-        android:id="@+id/selectStartTimeLabel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="26dp"
-        android:layout_marginBottom="26dp"
-        android:text="Start Time:"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/selectEndTimeLabel"
-        app:layout_constraintEnd_toStartOf="@+id/selectStartTime"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/dateLabel" />
+        <TextView
+            android:id="@+id/selectStartTimeLabel"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="15dp"
+            android:text="Start Time:"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@+id/selectStartTime"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dateLabel" />
 
-    <TextView
-        android:id="@+id/selectEndTimeLabel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="26dp"
-        android:layout_marginBottom="11dp"
-        android:text="End Time:"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/employeeListSpinner"
-        app:layout_constraintEnd_toStartOf="@+id/selectEndTime"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/selectStartTimeLabel" />
+        <TextView
+            android:id="@+id/selectRoomLabel"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="15dp"
+            android:text="Select Room:"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@+id/roomListSpinner"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
 
-    <EditText
-        android:id="@+id/selectDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="29dp"
-        android:ems="10"
-        android:clickable="true"
-        android:focusable="false"
-        android:focusableInTouchMode="false"
-        android:hint="DD-MM-YYYY"
-        android:inputType="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dateLabel"
-        app:layout_constraintTop_toBottomOf="@+id/selectRoomLabel" />
+        <Spinner
+            android:id="@+id/roomListSpinner"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/newBookingBanner" />
 
-    <EditText
-        android:id="@+id/selectStartTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="29dp"
-        android:clickable="true"
-        android:focusable="false"
-        android:focusableInTouchMode="false"
-        android:ems="10"
-        android:hint="HH:MM"
-        android:inputType="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/selectStartTimeLabel"
-        app:layout_constraintTop_toBottomOf="@+id/selectDate" />
+        <EditText
+            android:id="@+id/selectDate"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:clickable="true"
+            android:ems="10"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:hint="DD-MM-YYYY"
+            android:inputType="none"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/roomListSpinner" />
 
-    <EditText
-        android:id="@+id/selectEndTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="44dp"
-        android:layout_marginEnd="29dp"
-        android:clickable="true"
-        android:focusable="false"
-        android:focusableInTouchMode="false"
-        android:ems="10"
-        android:hint="HH:MM"
-        android:inputType="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/selectEndTimeLabel"
-        app:layout_constraintTop_toTopOf="@+id/selectStartTime" />
+        <EditText
+            android:id="@+id/selectStartTime"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:clickable="true"
+            android:ems="10"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:hint="HH:MM"
+            android:inputType="none"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectDate" />
+
+        <Spinner
+            android:id="@+id/employeeListSpinner"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectEndTime" />
+
+        <EditText
+            android:id="@+id/selectEndTime"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:clickable="true"
+            android:ems="10"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:hint="HH:MM"
+            android:inputType="none"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectStartTime" />
+
+        <TextView
+            android:id="@+id/selectUserLabel"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="15dp"
+            android:text="Select Employee:"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@+id/selectEndTime"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectEndTimeLabel" />
+
+        <TextView
+            android:id="@+id/newBookingBanner"
+            android:layout_width="411dp"
+            android:layout_height="wrap_content"
+            android:background="#409BB3"
+            android:gravity="center_horizontal|center_vertical"
+            android:minHeight="56dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Create new booking"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

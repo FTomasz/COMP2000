@@ -48,8 +48,7 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
         Room room = rooms.get(position);
         boolean isBooked = bookedRoomIds.contains(room.getId());
 
-        holder.name.setText(room.getName() + " (" + room.getType() + ")");
-        holder.details.setText("Capacity: " + room.getCapacity() + " | Status: " + (isBooked ? "Booked" : "Vacant"));
+        holder.name.setText(room.getName() + " (" +(isBooked ? "Booked" : "Vacant") + ")");
 
         holder.itemView.setOnClickListener(v -> {
             if(listener != null) {
