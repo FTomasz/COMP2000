@@ -45,19 +45,18 @@ public class ConfirmBookingActivity extends AppCompatActivity {
         String date = incomingIntent.getStringExtra("DATE");
         String startTime = incomingIntent.getStringExtra("START_TIME");
         String endTime = incomingIntent.getStringExtra("END_TIME");
-        String bookedForId = incomingIntent.getStringExtra("BOOKED_FOR_ID");
+        String bookedForUsername = incomingIntent.getStringExtra("BOOKED_FOR_USERNAME");
         String bookedForName = incomingIntent.getStringExtra("BOOKED_FOR_NAME");
 
         String bookingSummary = "Booking summary:\n\n" +
                 roomType + " room: " + roomName + "(" + roomCapacity + ")\n" +
                 "Date: " + date + "\n(" + startTime + "-" + endTime + ")\n" +
-                "Booking for: " + bookedForName;
+                "Booking for: " + bookedForName + "( " + bookedForUsername + " )";
 
         bookingDetails.setText(bookingSummary);
 
 
         confirmBookingBTN.setOnClickListener(v -> {
-            //insertBooking(int roomId, String owner, String bookedBy, long startTime, long endTime, int attendees, String status, String approvedBy){
             Employee currentUser = SessionManager.getCurrentUser(ConfirmBookingActivity.this);
 
             if(currentUser == null) {
@@ -70,10 +69,11 @@ public class ConfirmBookingActivity extends AppCompatActivity {
 
             //check if user is a manager, if they are then their booking is already approved by themselves, if not then the status needs to be set to pending
             boolean isManager = "manager".equalsIgnoreCase(currentUser.getUsertype());
+            String ownerUsername = (bookedForUsername != null) ? bookedForUsername : currentUser.getUsername();
 
             confirmBookingBTN.setEnabled(false);
 
-            BookingRepository.getInstance(this).saveBooking(amendBookingId, roomId, bookedForName, currentUser.getUsername(), currentUser.getUsertype(), startTimestamp, endTimestamp, roomCapacity,
+            BookingRepository.getInstance(this).saveBooking(amendBookingId, roomId, ownerUsername, currentUser.getUsername(), currentUser.getUsertype(), startTimestamp, endTimestamp, roomCapacity,
                     new BookingRepository.Callback<Boolean>() {
                         @Override
                         public void onSuccess(Boolean result) {

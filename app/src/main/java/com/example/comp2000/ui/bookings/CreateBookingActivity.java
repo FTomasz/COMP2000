@@ -53,6 +53,7 @@ public class CreateBookingActivity extends AppCompatActivity {
 
         Spinner selectRoomSpinner = findViewById(R.id.roomListSpinner);
         Spinner employeeListSpinner = findViewById(R.id.employeeListSpinner);
+        TextView selectUserLabel = findViewById(R.id.selectUserLabel);
 
         Button submitBookingBTN = findViewById(R.id.submitBookingBTN);
         Employee currentUser = SessionManager.getCurrentUser(this);
@@ -63,6 +64,7 @@ public class CreateBookingActivity extends AppCompatActivity {
 
         if(!isManager) {
             employeeListSpinner.setVisibility(View.GONE);
+            selectUserLabel.setVisibility(View.GONE);
         }
 
         loadRoomsForSelection(userRole, 0L, 0L, selectRoomSpinner);
@@ -128,7 +130,7 @@ public class CreateBookingActivity extends AppCompatActivity {
 
                 if(amendBooking != null) {
                     for (int i = 0; i < employeeList.size(); i++) {
-                        String employeeName = employeeList.get(i).getFirstname() + " " + employeeList.get(i).getLastname();
+                        String employeeName = employeeList.get(i).getUsername();
                         if (employeeName.equalsIgnoreCase(amendBooking.getOwner())) {
                             employeeListSpinner.setSelection(i);
                             break;
@@ -163,15 +165,15 @@ public class CreateBookingActivity extends AppCompatActivity {
             }
 
             Room selectedRoom = rooms.get(selectRoomSpinner.getSelectedItemPosition());
-            String bookedForId;
+            String bookedForUsername;
             String bookedForName;
 
             if (isManager && !employeeList.isEmpty()) {
                 Employee selectedEmployee = employeeList.get(employeeListSpinner.getSelectedItemPosition());
-                bookedForId = currentUser.getId();
-                bookedForName = currentUser.getFirstname() + " " + currentUser.getLastname();
+                bookedForUsername = selectedEmployee.getUsername();
+                bookedForName = selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname();
             } else if (currentUser != null) {
-                bookedForId = currentUser.getId();
+                bookedForUsername = currentUser.getUsername();
                 bookedForName = currentUser.getFirstname() + " " + currentUser.getLastname();
             } else {
                 Toast.makeText(this, "Session has expired, please login again!", Toast.LENGTH_SHORT).show();
@@ -191,7 +193,7 @@ public class CreateBookingActivity extends AppCompatActivity {
             intent.putExtra("DATE", date);
             intent.putExtra("START_TIME", startTime);
             intent.putExtra("END_TIME", endTime);
-            intent.putExtra("BOOKED_FOR_ID", bookedForId);
+            intent.putExtra("BOOKED_FOR_USERNAME", bookedForUsername);
             intent.putExtra("BOOKED_FOR_NAME", bookedForName);
             startActivity(intent);
         });
