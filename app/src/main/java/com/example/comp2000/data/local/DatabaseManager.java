@@ -86,7 +86,6 @@ public class DatabaseManager extends SQLiteOpenHelper {
                 BOOKING_STATUS + " TEXT NOT NULL, " +
                 BOOKING_APPROVED_BY + " TEXT, " +
                 "FOREIGN KEY(" + BOOKING_ROOM_ID + ") REFERENCES " + TABLE_ROOMS + "(" + ROOM_ID + ") ON DELETE CASCADE)";
-                ;
 
         db.execSQL(createRoomsTable);
         db.execSQL(createBookingsTable);

@@ -2,7 +2,6 @@ package com.example.comp2000.ui.bookings;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.security.ConfirmationCallback;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -14,7 +13,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.comp2000.R;
-import com.example.comp2000.data.local.DatabaseManager;
 import com.example.comp2000.model.Booking;
 import com.example.comp2000.repository.BookingRepository;
 import com.example.comp2000.ui.home.HomeActivity;
@@ -48,7 +46,7 @@ public class ConfirmCancellationActivity extends AppCompatActivity {
         goBackBTN.setOnClickListener(v-> finish());
 
         confirmCancellationBTN.setOnClickListener(v -> {
-            if(cancelBooking != null) return;
+            if(cancelBooking == null) return;
             confirmCancellationBTN.setEnabled(false);
 
             BookingRepository.getInstance(this).cancelBooking(cancelBooking.getId(), new BookingRepository.Callback<Boolean>() {

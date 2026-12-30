@@ -36,7 +36,7 @@ public class Employee {
 
     //getters & setters
     public String getId() {return id;}
-    //set ID not needed due to API autosetting the id when the employee is created.
+    //set ID not needed due to API auto setting the id when the employee is created.
 
 //    public void setId(String id) {this.id = id;}
 //    public void setId(int id) {this.id = String.valueOf(id);}
@@ -47,7 +47,7 @@ public class Employee {
     public String getLastname() {return lastname;}
     public void setLastname(String lastname) {this.lastname = lastname;}
 
-    public String getEmail() {return email;};
+    public String getEmail() {return email;}
     public void setEmail(String email) {this.email = email;}
 
     public String getContact() {return contact;}

@@ -3,11 +3,7 @@ package com.example.comp2000.ui.bookings;
 import android.content.Intent;
 import android.os.Bundle;
 
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,7 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp2000.R;
-import com.example.comp2000.data.local.DatabaseManager;
 import com.example.comp2000.data.session.SessionManager;
 import com.example.comp2000.model.Booking;
 import com.example.comp2000.model.Employee;
@@ -28,10 +23,8 @@ import com.example.comp2000.repository.BookingRepository;
 import com.example.comp2000.ui.adapter.BookingAdapter;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class BookingsActivity extends AppCompatActivity {
 
